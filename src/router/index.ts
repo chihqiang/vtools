@@ -8,7 +8,6 @@ import imageRoutes from '@/router/modules/image'
 import devRoutes from '@/router/modules/dev'
 import cryptoRoutes from '@/router/modules/crypto'
 import netRoutes from '@/router/modules/net'
-import mediaRoutes from '@/router/modules/media'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -29,7 +28,6 @@ const router = createRouter({
     ...devRoutes,
     ...cryptoRoutes,
     ...netRoutes,
-    ...mediaRoutes,
     // 404 页面
     {
       path: '/:pathMatch(.*)*',

@@ -29,19 +29,6 @@ const imageRoutes: RouteRecordRaw[] = [
     } as HomeRouteMeta,
   },
   {
-    path: '/image-qr-scan',
-    name: 'image-qr-scan',
-    component: () => import('@/views/image/QrScan.vue'),
-    meta: {
-      showOnHome: true,
-      title: '二维码识别',
-      description: '识别图片或摄像头中的二维码',
-      icon: 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z',
-      color: 'blue',
-      group: HomeGroup.IMAGE_TOOLS,
-    } as HomeRouteMeta,
-  },
-  {
     path: '/image-convert',
     name: 'image-convert',
     component: () => import('@/views/image/Convert.vue'),
@@ -51,20 +38,6 @@ const imageRoutes: RouteRecordRaw[] = [
       description: '图片格式转换工具,支持 JPG、PNG、WebP、GIF 格式互相转换',
       icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10',
       color: 'green',
-      group: HomeGroup.IMAGE_TOOLS,
-    } as HomeRouteMeta,
-  },
-  {
-    path: '/image-code',
-    name: 'image-code',
-    component: () => import('@/views/image/CodeImage.vue'),
-    meta: {
-      showOnHome: true,
-      title: '代码图片生成器',
-      description:
-        '基于 Monaco Editor 的代码图片生成器，支持多语言和主题切换，可复制和下载代码图片',
-      icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
-      color: 'indigo',
       group: HomeGroup.IMAGE_TOOLS,
     } as HomeRouteMeta,
   },
