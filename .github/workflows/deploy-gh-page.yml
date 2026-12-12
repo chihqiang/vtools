@@ -3,6 +3,9 @@ name: deploy-gh-page
 on:
  workflow_dispatch:
  
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,12 +39,12 @@ jobs:
         publish_dir: dist
         target_branch: gh-pages
         cname: tools.zhiqiang.wang
-        token: ${{ secrets.GH_TOKEN }}
+        token: ${{ github.token }}
     
     - name: Clean up tags, releases, workflow runs, branches & caches
       uses: chihqiang/gh-cleanup-action@main
       with:
-        token: ${{ secrets.GH_TOKEN }}
+        token: ${{ github.token }}
         keep_tag: 1
         keep_release: 1
         keep_run: 2
