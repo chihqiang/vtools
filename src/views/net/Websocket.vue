@@ -1,46 +1,48 @@
 <template>
-  <div class="container mx-auto px-3 sm:px-4 py-4 sm:py-8">
-    <!-- 标题 -->
-    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4 mb-4 sm:mb-6">
-      <h1 class="text-xl sm:text-2xl font-bold text-gray-800">WebSocket 测试工具</h1>
+  <div class="tool-page">
+    <!-- 页面标题 -->
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+          <div>
+            <h1 class="tool-title">WebSocket 测试工具</h1>
+            <p class="tool-description">
+              连接并测试 WebSocket 服务，支持发送和接收消息，查看连接状态和历史记录
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="flex flex-col lg:flex-row gap-4 sm:gap-6">
       <!-- 左侧设置区域 -->
       <div class="w-full lg:w-[450px] space-y-4">
         <!-- 服务器地址 -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-          <div class="p-3 border-b border-gray-200">
-            <h3 class="text-sm font-medium text-gray-700">服务器地址</h3>
+        <div class="tool-card">
+          <div class="p-4 border-b border-gray-100">
+            <h3 class="tool-panel-title">服务器地址</h3>
           </div>
-          <div class="p-3 space-y-3">
-            <input
-              v-model="connection.url"
-              placeholder="ws:// 或 wss:// 地址"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-indigo-500"
-            />
+          <div class="p-4 space-y-3">
+            <input v-model="connection.url" placeholder="ws:// 或 wss:// 地址" class="tool-input" />
             <div class="flex gap-2">
               <button
                 v-if="!isConnected"
                 @click="connect"
                 :disabled="isConnecting || !connection.url"
-                class="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-md text-sm hover:bg-indigo-700 transition disabled:bg-indigo-400 disabled:cursor-not-allowed"
+                class="btn btn-primary flex-1"
               >
                 {{ isConnecting ? '连接中...' : '连接' }}
               </button>
-              <button
-                v-else
-                @click="disconnect"
-                class="flex-1 px-4 py-2 bg-red-600 text-white rounded-md text-sm hover:bg-red-700 transition"
-              >
-                断开连接
-              </button>
-              <button
-                @click="clearAll"
-                class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md text-sm hover:bg-gray-300 transition"
-              >
-                清空
-              </button>
+              <button v-else @click="disconnect" class="btn btn-danger flex-1">断开连接</button>
+              <button @click="clearAll" class="btn btn-secondary">清空</button>
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs text-gray-500">状态:</span>
@@ -55,11 +57,11 @@
         </div>
 
         <!-- 心跳检测 -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-          <div class="p-3 border-b border-gray-200">
-            <h3 class="text-sm font-medium text-gray-700">心跳检测</h3>
+        <div class="tool-card">
+          <div class="p-4 border-b border-gray-100">
+            <h3 class="tool-panel-title">心跳检测</h3>
           </div>
-          <div class="p-3 space-y-4">
+          <div class="p-4 space-y-4">
             <div class="flex items-center gap-4">
               <div class="flex items-center gap-2 flex-1">
                 <span class="text-xs text-gray-500">每隔</span>
@@ -69,7 +71,7 @@
                   min="1"
                   :disabled="heartbeat.active"
                   placeholder="间隔"
-                  class="w-16 px-2 py-1.5 border border-gray-300 rounded-md text-xs focus:ring-2 focus:ring-indigo-500 disabled:bg-gray-100 disabled:cursor-not-allowed"
+                  class="tool-input text-xs w-16 disabled:bg-gray-100"
                 />
                 <span class="text-xs text-gray-500">秒发送内容</span>
                 <div class="flex items-center gap-2">
@@ -87,7 +89,7 @@
                   'px-3 py-1.5 rounded-md text-xs transition',
                   heartbeat.active
                     ? 'bg-red-600 text-white hover:bg-red-700'
-                    : 'bg-indigo-600 text-white hover:bg-indigo-700',
+                    : 'bg-blue-600 text-white hover:bg-blue-700',
                 ]"
               >
                 {{ heartbeat.active ? '停止发送' : '开始发送' }}
@@ -97,11 +99,11 @@
         </div>
 
         <!-- 连接信息 -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-          <div class="p-3 border-b border-gray-200">
-            <h3 class="text-sm font-medium text-gray-700">连接信息</h3>
+        <div class="tool-card">
+          <div class="p-4 border-b border-gray-100">
+            <h3 class="tool-panel-title">连接信息</h3>
           </div>
-          <div class="p-3 space-y-2 text-xs">
+          <div class="p-4 space-y-2 text-xs">
             <div class="flex justify-between">
               <span class="text-gray-500">发送消息数:</span>
               <span class="font-medium">{{ sentCount }}</span>
@@ -131,9 +133,9 @@
       <!-- 右侧：消息列表和发送区域 -->
       <div class="flex-1 space-y-4">
         <!-- 消息列表 -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 flex flex-col h-[600px]">
-          <div class="p-3 border-b border-gray-200 flex justify-between items-center flex-shrink-0">
-            <h3 class="text-sm font-medium text-gray-700">消息列表</h3>
+        <div class="tool-card flex flex-col h-[600px]">
+          <div class="p-4 border-b border-gray-100 flex justify-between items-center flex-shrink-0">
+            <h3 class="tool-panel-title">消息列表</h3>
             <button
               @click="clearMessages"
               class="text-xs text-red-500 hover:text-red-700 transition"
@@ -143,10 +145,7 @@
             </button>
           </div>
           <!-- 固定高度 + 滚动 -->
-          <div
-            ref="messagesContainer"
-            class="flex-1 overflow-y-auto bg-gray-50 px-3 py-2 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100"
-          >
+          <div ref="messagesContainer" class="flex-1 overflow-y-auto bg-gray-50 px-3 py-2">
             <div v-if="messages.length === 0" class="text-xs text-gray-500 text-center py-8">
               暂无消息记录
             </div>
@@ -157,7 +156,7 @@
               :class="getMessageContainerClass(msg)"
             >
               <div
-                class="p-3 rounded-lg border text-xs max-w-[80%] overflow-y-auto"
+                class="p-4 rounded-lg border text-xs max-w-[80%] overflow-y-auto"
                 :class="getMessageClass(msg)"
               >
                 <div class="flex justify-between items-center mb-1 flex-shrink-0">
@@ -171,21 +170,21 @@
         </div>
 
         <!-- 发送消息内容 -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-          <div class="p-3 border-b border-gray-200">
-            <h3 class="text-sm font-medium text-gray-700">发送消息</h3>
+        <div class="tool-card">
+          <div class="p-4 border-b border-gray-100">
+            <h3 class="tool-panel-title">发送消息</h3>
           </div>
-          <div class="p-3">
+          <div class="p-4">
             <div class="flex gap-3">
               <textarea
                 v-model="messageContent"
                 placeholder="输入消息内容"
-                class="flex-1 h-32 px-3 py-2 border border-gray-300 rounded-md text-sm font-mono focus:ring-2 focus:ring-indigo-500 resize-none"
+                class="tool-input flex-1 h-32 font-mono resize-none"
               ></textarea>
               <button
                 @click="sendMessage"
                 :disabled="!isConnected"
-                class="w-28 px-4 py-2 bg-indigo-600 text-white rounded-md text-sm hover:bg-indigo-700 transition disabled:bg-indigo-400 disabled:cursor-not-allowed self-start"
+                class="btn btn-primary w-28 self-start"
               >
                 发送消息
               </button>

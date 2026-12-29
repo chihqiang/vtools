@@ -1,9 +1,9 @@
 <template>
-  <div class="h-full p-6 flex flex-col bg-gray-50 border border-gray-200 rounded-xl">
-    <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-sm p-4 md:p-6 mb-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+  <div class="tool-page">
+    <div class="tool-card">
+      <div class="tool-header">
         <div class="flex items-center gap-3">
-          <svg class="w-8 h-8 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <svg class="tool-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -11,13 +11,10 @@
               d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
             />
           </svg>
-          <h1 class="text-xl md:text-2xl font-bold text-gray-900">浏览器信息检测</h1>
+          <h1 class="tool-title">浏览器信息检测</h1>
+          <p class="tool-description">检测浏览器详细信息，包括系统、硬件、网络等</p>
         </div>
-        <button
-          @click="getBrowserInfo"
-          :disabled="loading"
-          class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        >
+        <button @click="getBrowserInfo" :disabled="loading" class="btn btn-primary">
           <svg
             v-if="!loading"
             class="w-4 h-4"
@@ -73,12 +70,7 @@
     <div v-else-if="!browserInfo" class="bg-white rounded-xl shadow-sm p-12">
       <div class="flex flex-col items-center justify-center">
         <p class="text-gray-600 mb-4">无法获取浏览器信息</p>
-        <button
-          @click="getBrowserInfo"
-          class="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
-        >
-          重新检测
-        </button>
+        <button @click="getBrowserInfo" class="btn btn-primary">重新检测</button>
       </div>
     </div>
 

@@ -1,12 +1,12 @@
 <template>
-  <div class="h-full p-6 flex flex-col bg-gray-50 border border-gray-200 rounded-xl">
+  <div class="tool-page">
     <!-- 图片预览组件 -->
     <ImagePreview :image-url="previewImage" @close="previewImage = ''" />
     <!-- Header -->
-    <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-sm p-4 md:p-6 mb-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="tool-card">
+      <div class="tool-header">
         <div class="flex items-center gap-3">
-          <svg class="w-8 h-8 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <svg class="tool-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -14,13 +14,16 @@
               d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"
             />
           </svg>
-          <h1 class="text-xl md:text-2xl font-bold text-gray-900">Favicon 图标生成器</h1>
+          <h1 class="tool-title">Favicon 图标生成器</h1>
+          <p class="tool-description">
+            生成各种尺寸和格式的 Favicon 图标，支持上传图片和自定义配置
+          </p>
         </div>
 
         <button
           @click="generateFavicons"
           :disabled="!imageFile || generating"
-          class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          class="btn btn-primary"
         >
           <svg
             v-if="!generating"
@@ -59,13 +62,13 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- 参数设置 -->
-      <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-        <h2 class="text-lg font-semibold text-gray-900 mb-6">参数设置</h2>
+      <div class="tool-card">
+        <h2 class="tool-card-title mb-5">参数设置</h2>
 
         <div class="space-y-6">
           <!-- 图片上传 -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">上传图片</label>
+            <label class="tool-label">上传图片</label>
             <div
               @dragover.prevent
               @drop.prevent="handleDrop"
@@ -78,12 +81,7 @@
                 @change="handleFileChange"
                 class="hidden"
               />
-              <button
-                @click="handleSelectClick"
-                class="mb-3 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
-              >
-                选择图片
-              </button>
+              <button @click="handleSelectClick" class="btn btn-primary mb-3">选择图片</button>
               <p class="text-sm text-gray-500">支持 JPG, PNG, SVG 等格式</p>
               <p class="text-xs text-gray-400 mt-1">或直接拖放图片到此处</p>
 
@@ -100,7 +98,7 @@
 
           <!-- 尺寸选择 -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-3">生成尺寸</label>
+            <label class="tool-label">生成尺寸</label>
             <div class="grid grid-cols-3 gap-2">
               <label
                 class="flex items-center gap-2 p-2 border border-gray-300 rounded-md cursor-pointer hover:border-blue-500 transition-colors"
@@ -184,7 +182,7 @@
 
           <!-- 文件格式 -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-3">输出格式</label>
+            <label class="tool-label">输出格式</label>
             <div class="flex flex-wrap gap-3">
               <label
                 class="inline-flex items-center gap-2 p-2 border border-gray-300 rounded-md cursor-pointer hover:border-blue-500 transition-colors"
@@ -214,8 +212,8 @@
       </div>
 
       <!-- 生成结果 -->
-      <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-        <h2 class="text-lg font-semibold text-gray-900 mb-6">生成结果</h2>
+      <div class="tool-card">
+        <h2 class="tool-card-title mb-5">生成结果</h2>
 
         <div v-if="!generatedFavicons.length" class="text-center py-12 text-gray-500">
           点击「生成 Favicon」按钮创建图标
@@ -246,12 +244,7 @@
                   </p>
                 </div>
               </div>
-              <button
-                @click="downloadFavicon(favicon)"
-                class="px-3 py-1 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-colors"
-              >
-                下载
-              </button>
+              <button @click="downloadFavicon(favicon)" class="btn btn-sm btn-primary">下载</button>
             </div>
           </div>
         </div>

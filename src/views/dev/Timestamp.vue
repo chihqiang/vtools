@@ -1,21 +1,26 @@
 <template>
-  <div class="h-full p-6 flex flex-col bg-gray-50 border border-gray-200 rounded-xl space-y-6">
-    <!-- 第一部分：时间戳转换（带边框） -->
-    <div class="border border-gray-300 rounded-lg p-4 bg-white">
-      <div class="flex items-center gap-2">
-        <SvgIcon
-          :iconPath="'M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm1-8h-2v3l-4-4 4-4v3z'"
-          :size="20"
-          :className="'text-indigo-600'"
-        />
-        <h2 class="text-lg font-semibold text-gray-900 mb-2">时间戳转换</h2>
+  <div class="tool-page">
+    <!-- 页面标题 -->
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="flex items-center gap-3">
+          <SvgIcon
+            :iconPath="'M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm1-8h-2v3l-4-4 4-4v3z'"
+            :size="20"
+            :className="'text-blue-600'"
+          />
+          <div>
+            <h1 class="tool-title">时间戳工具</h1>
+            <p class="tool-description">时间戳转换工具，支持秒级和毫秒级时间戳转换</p>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- 主要内容区域：当前时间戳和转换功能（左右布局） -->
     <div class="flex flex-col md:flex-row gap-6">
       <!-- 左侧：当前时间戳和操作（带边框） -->
-      <div class="border border-gray-300 rounded-lg p-4 bg-white space-y-4 flex-[0.3]">
+      <div class="tool-card space-y-4 flex-[0.3]">
         <!-- 时钟 -->
         <div class="flex flex-col items-center py-2">
           <!-- 模拟钟表 -->
@@ -71,7 +76,7 @@
 
           <!-- 数字时间 -->
           <div class="text-lg font-bold font-mono text-gray-900">{{ currentDateTime.value }}</div>
-          <div class="text-sm text-gray-500 mt-1">{{ currentDate.value }}</div>
+          <div class="tool-description">{{ currentDate.value }}</div>
         </div>
 
         <!-- 时间戳 -->
@@ -132,17 +137,14 @@
           </button>
 
           <!-- 单位切换按钮（单个按钮） -->
-          <button
-            @click="toggleTimestampUnit"
-            class="px-3 py-1 bg-blue-500 text-white rounded-lg font-medium text-sm hover:bg-blue-600 w-[calc(50%-0.5rem)]"
-          >
+          <button @click="toggleTimestampUnit" class="btn btn-sm btn-primary w-[calc(50%-0.5rem)]">
             {{ timestampUnitNow === 'seconds' ? '切换到毫秒' : '切换到秒' }}
           </button>
 
           <!-- 复制按钮 -->
           <button
             @click="toastCopy(currentTimestamp.value)"
-            class="px-3 py-1 bg-purple-500 text-white rounded-lg font-medium text-sm hover:bg-purple-600 w-[calc(50%-0.5rem)]"
+            class="btn btn-sm btn-secondary w-[calc(50%-0.5rem)]"
           >
             复制
           </button>
@@ -150,7 +152,7 @@
           <!-- 当前时间按钮 -->
           <button
             @click="setCurrentTimestamp"
-            class="px-3 py-1 bg-indigo-500 text-white rounded-lg font-medium text-sm hover:bg-indigo-600 w-[calc(50%-0.5rem)]"
+            class="btn btn-sm btn-secondary w-[calc(50%-0.5rem)]"
           >
             填充当前时间
           </button>
@@ -158,9 +160,9 @@
       </div>
 
       <!-- 右侧：转换功能区域（带边框） -->
-      <div class="border border-gray-300 rounded-lg p-6 bg-white space-y-8 flex-[0.7]">
+      <div class="tool-card space-y-8 flex-[0.7]">
         <!-- 时间戳转日期时间 -->
-        <div class="border border-gray-300 rounded-lg p-4 bg-white">
+        <div class="tool-card">
           <h3 class="font-semibold text-gray-900 mb-4 text-lg">时间戳转日期时间</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- 左边：输入参数 -->
@@ -169,13 +171,9 @@
                 v-model="timestampInput"
                 @keydown.enter="convertTimestampToDate"
                 placeholder="输入时间戳"
-                class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                class="tool-input"
               />
-              <select
-                v-model="timestampUnit"
-                class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
-                @change="convertTimestampToDate"
-              >
+              <select v-model="timestampUnit" class="tool-input" @change="convertTimestampToDate">
                 <option value="seconds">秒</option>
                 <option value="milliseconds">毫秒</option>
               </select>
@@ -183,26 +181,18 @@
 
             <!-- 中间：转换按钮 -->
             <div class="flex items-center justify-center">
-              <button
-                @click="convertTimestampToDate"
-                class="bg-indigo-600 text-white py-2 rounded-lg px-6 whitespace-nowrap hover:bg-indigo-700 transition-colors font-medium"
-              >
+              <button @click="convertTimestampToDate" class="btn btn-primary whitespace-nowrap">
                 转换
               </button>
             </div>
 
             <!-- 右边：结果和时区 -->
             <div class="flex flex-col gap-3">
-              <input
-                v-model="timestampResult"
-                placeholder="转换结果"
-                class="px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
-                readonly
-              />
+              <input v-model="timestampResult" placeholder="转换结果" class="tool-input" readonly />
               <div class="relative">
                 <select
                   v-model="timestampTimezone"
-                  class="px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                  class="tool-input"
                   @change="convertTimestampToDate"
                 >
                   <option
@@ -220,7 +210,7 @@
         </div>
 
         <!-- 日期时间转时间戳 -->
-        <div class="border border-gray-300 rounded-lg p-4 bg-white">
+        <div class="tool-card">
           <h3 class="font-semibold text-gray-900 mb-4 text-lg">日期时间转时间戳</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- 左边：输入参数 -->
@@ -229,14 +219,10 @@
                 v-model="dateInput"
                 @keydown.enter="convertDateToTimestamp"
                 placeholder="YYYY-MM-DD HH:mm:ss"
-                class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                class="tool-input"
               />
               <div class="relative">
-                <select
-                  v-model="dateTimezone"
-                  class="px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
-                  @change="convertDateToTimestamp"
-                >
+                <select v-model="dateTimezone" class="tool-input" @change="convertDateToTimestamp">
                   <option
                     v-for="t in timezoneOptions"
                     :key="t.value"
@@ -251,10 +237,7 @@
 
             <!-- 中间：转换按钮 -->
             <div class="flex items-center justify-center">
-              <button
-                @click="convertDateToTimestamp"
-                class="bg-indigo-600 text-white py-2 rounded-lg px-6 whitespace-nowrap hover:bg-indigo-700 transition-colors font-medium"
-              >
+              <button @click="convertDateToTimestamp" class="btn btn-primary whitespace-nowrap">
                 转换
               </button>
             </div>
@@ -264,12 +247,12 @@
               <input
                 v-model="dateResult.value"
                 placeholder="转换结果"
-                class="px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                class="tool-input"
                 readonly
               />
               <select
                 v-model="dateTimestampUnit"
-                class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                class="tool-input"
                 @change="convertDateToTimestamp"
               >
                 <option value="seconds">秒</option>

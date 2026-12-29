@@ -1,37 +1,41 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 py-6">
-    <div class="bg-white rounded-lg shadow-md p-6">
+  <div class="tool-page">
+    <div class="contents">
       <!-- 标题 -->
-      <div class="mb-8 text-center">
-        <h1 class="text-2xl font-bold text-gray-800 mb-2">正则表达式工具</h1>
-        <p class="text-gray-600">测试、验证和生成正则表达式</p>
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="flex items-center gap-3">
+            <svg
+              class="w-5 h-5 text-blue-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+            <div>
+              <h1 class="tool-title">正则表达式工具</h1>
+              <p class="tool-description">测试、验证和生成正则表达式</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- 主要内容区域 -->
       <div class="grid grid-cols-1 gap-8">
         <!-- 上部：输入和操作区域 -->
-        <div class="border border-gray-300 rounded-lg p-6">
+        <div class="tool-card">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="font-semibold text-gray-700">正则表达式</h3>
+            <h3 class="tool-card-title">正则表达式</h3>
             <div class="flex space-x-2">
-              <button
-                @click="pasteRegex"
-                class="px-3 py-2 bg-blue-500 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                粘贴
-              </button>
-              <button
-                @click="toastCopy(regexPattern)"
-                class="px-3 py-2 bg-green-500 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                复制
-              </button>
-              <button
-                @click="clearAll"
-                class="px-3 py-2 bg-gray-600 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                清空
-              </button>
+              <button @click="pasteRegex" class="btn btn-sm btn-primary">粘贴</button>
+              <button @click="toastCopy(regexPattern)" class="btn btn-sm btn-success">复制</button>
+              <button @click="clearAll" class="btn btn-sm btn-neutral">清空</button>
             </div>
           </div>
 
@@ -42,7 +46,7 @@
               <input
                 v-model="regexPattern"
                 placeholder="请输入正则表达式，例如: ^[a-zA-Z0-9]+$"
-                class="w-full p-4 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="tool-input font-mono"
               />
             </div>
           </div>
@@ -67,7 +71,7 @@
 
           <!-- 常用正则表达式示例 -->
           <div class="mb-6">
-            <h3 class="font-semibold text-gray-700 mb-3">常用正则表达式</h3>
+            <h3 class="tool-card-title mb-3">常用正则表达式</h3>
             <div
               class="border border-gray-200 rounded-lg p-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2"
             >
@@ -75,7 +79,7 @@
                 v-for="(example, index) in commonRegexPatterns"
                 :key="index"
                 @click="useExample(example.pattern)"
-                class="px-3 py-1.5 bg-gray-50 border border-gray-200 text-gray-700 rounded-md text-sm hover:bg-blue-50 hover:text-blue-600 hover:border-blue-300 transition-all duration-200 shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent"
+                class="btn btn-sm btn-secondary"
               >
                 {{ example.description }}
               </button>
@@ -84,7 +88,7 @@
 
           <!-- 测试文本 -->
           <div class="mb-6">
-            <h3 class="font-semibold text-gray-700 mb-3">测试文本</h3>
+            <h3 class="tool-card-title mb-3">测试文本</h3>
             <div class="border border-gray-200 rounded-lg overflow-hidden">
               <textarea
                 v-model="testText"
@@ -133,36 +137,21 @@
           <!-- 操作区域 -->
           <div class="mb-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <button
-                @click="testRegex"
-                class="px-4 py-2 bg-blue-500 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                测试匹配
-              </button>
-              <button
-                @click="validateRegex"
-                class="px-4 py-2 bg-green-500 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                验证表达式
-              </button>
-              <button
-                @click="generateRegex"
-                class="px-4 py-2 bg-purple-500 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                生成表达式
-              </button>
+              <button @click="testRegex" class="btn btn-primary">测试匹配</button>
+              <button @click="validateRegex" class="btn btn-success">验证表达式</button>
+              <button @click="generateRegex" class="btn btn-primary">生成表达式</button>
             </div>
           </div>
         </div>
 
         <!-- 下部：结果显示区域 -->
-        <div class="border border-gray-300 rounded-lg p-6">
-          <h3 class="font-semibold text-gray-700 mb-3">测试结果</h3>
+        <div class="tool-card">
+          <h3 class="tool-card-title mb-3">测试结果</h3>
 
           <!-- 匹配结果 -->
           <div v-if="matchResults.length > 0" class="mb-4">
             <p class="text-sm text-gray-600 mb-2">匹配到 {{ matchResults.length }} 个结果:</p>
-            <div class="border border-gray-300 rounded-lg max-h-[300px] overflow-y-auto">
+            <div class="border border-gray-200 rounded-lg max-h-[300px] overflow-y-auto">
               <table class="w-full">
                 <thead class="bg-gray-50 sticky top-0">
                   <tr>
@@ -217,81 +206,81 @@
 
       <!-- 正则表达式详解 -->
       <div class="mt-12">
-        <h2 class="text-xl font-bold text-gray-800 mb-4">正则表达式详解</h2>
+        <h2 class="tool-title mb-4">正则表达式详解</h2>
         <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
-          <h3 class="text-lg font-semibold text-gray-700 mb-3">基本语法</h3>
+          <h3 class="tool-card-title mb-4">基本语法</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">^</p>
               <p class="text-xs text-gray-500">匹配字符串开头</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">$</p>
               <p class="text-xs text-gray-500">匹配字符串结尾</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">.</p>
               <p class="text-xs text-gray-500">匹配任意字符（除换行符）</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">*</p>
               <p class="text-xs text-gray-500">匹配前面的表达式 0 次或多次</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">+</p>
               <p class="text-xs text-gray-500">匹配前面的表达式 1 次或多次</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">?</p>
               <p class="text-xs text-gray-500">匹配前面的表达式 0 次或 1 次</p>
             </div>
           </div>
 
-          <h3 class="text-lg font-semibold text-gray-700 mb-3">字符类</h3>
+          <h3 class="tool-card-title mb-4">字符类</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">[abc]</p>
               <p class="text-xs text-gray-500">匹配方括号内的任意字符</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">[^abc]</p>
               <p class="text-xs text-gray-500">匹配除方括号内字符外的任意字符</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">[a-z]</p>
               <p class="text-xs text-gray-500">匹配 a 到 z 之间的任意字符</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">[A-Z]</p>
               <p class="text-xs text-gray-500">匹配 A 到 Z 之间的任意字符</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">[0-9]</p>
               <p class="text-xs text-gray-500">匹配 0 到 9 之间的任意字符</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">\d</p>
               <p class="text-xs text-gray-500">匹配数字，等同于 [0-9]</p>
             </div>
           </div>
 
-          <h3 class="text-lg font-semibold text-gray-700 mb-3">常用示例</h3>
+          <h3 class="tool-card-title mb-4">常用示例</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">^[a-zA-Z0-9]+$</p>
               <p class="text-xs text-gray-500">匹配字母和数字</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">
                 ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$
               </p>
               <p class="text-xs text-gray-500">匹配电子邮件地址</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">^1[3-9]\d{9}$</p>
               <p class="text-xs text-gray-500">匹配中国大陆手机号</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-mono text-gray-700">^\d{4}-\d{2}-\d{2}$</p>
               <p class="text-xs text-gray-500">匹配日期格式 (YYYY-MM-DD)</p>
             </div>

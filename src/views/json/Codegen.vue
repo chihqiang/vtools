@@ -1,31 +1,36 @@
 <template>
-  <div class="bg-white rounded-xl shadow-md p-6 h-full">
+  <div class="tool-page">
     <!-- Header -->
-    <div class="mb-6 border border-gray-200 rounded-lg p-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-gray-800">JSON 转结构体工具</h2>
-          <p class="text-sm text-gray-500 mt-1">将 JSON 数据转换为各种编程语言的结构体定义</p>
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+          <div>
+            <h1 class="tool-title">JSON 转结构体工具</h1>
+            <p class="tool-description">将 JSON 数据转换为各种编程语言的结构体定义</p>
+          </div>
         </div>
-        <button
-          @click="clearAll"
-          class="px-4 py-2 bg-gray-500 text-white text-sm rounded hover:bg-gray-600 transition-colors w-fit"
-        >
-          清空全部
-        </button>
+        <button @click="clearAll" class="btn btn-neutral w-fit">清空全部</button>
       </div>
     </div>
 
     <!-- 主内容区 - 左右布局 -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- 左边：输入设置 -->
-      <div class="border border-gray-200 rounded-lg p-6">
+      <div class="tool-card">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="font-semibold text-gray-700">输入设置</h3>
+          <h3 class="tool-card-title">输入设置</h3>
           <button
             @click="generateStruct"
             :disabled="!jsonInput || !selectedLanguage || !structName"
-            class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed text-sm"
+            class="btn btn-primary"
           >
             <span v-if="isGenerating">生成中...</span>
             <span v-else>生成结构体</span>
@@ -34,11 +39,11 @@
 
         <!-- JSON 输入 -->
         <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-2">输入 JSON</label>
+          <label class="tool-label">输入 JSON</label>
           <textarea
             v-model="jsonInput"
             placeholder="请输入 JSON 数据..."
-            class="w-full min-h-[300px] px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm resize-none"
+            class="tool-input min-h-[300px] font-mono resize-none"
           ></textarea>
         </div>
 
@@ -46,11 +51,8 @@
         <div class="grid grid-cols-1 gap-4">
           <!-- 语言选择 -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">目标语言</label>
-            <select
-              v-model="selectedLanguage"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
+            <label class="tool-label">目标语言</label>
+            <select v-model="selectedLanguage" class="tool-input">
               <option v-for="lang in availableLanguages" :key="lang.value" :value="lang.value">
                 {{ lang.label }}
               </option>
@@ -59,18 +61,13 @@
 
           <!-- 结构体名称 -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">结构体名称</label>
-            <input
-              v-model="structName"
-              type="text"
-              placeholder="例如：Root"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+            <label class="tool-label">结构体名称</label>
+            <input v-model="structName" type="text" placeholder="例如：Root" class="tool-input" />
           </div>
 
           <!-- 高级配置 -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">高级配置</label>
+            <label class="tool-label">高级配置</label>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <!-- 所有属性可选 -->
               <div>
@@ -100,21 +97,17 @@
       </div>
 
       <!-- 右边：结果显示 -->
-      <div class="border border-gray-200 rounded-lg p-6">
+      <div class="tool-card">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="font-semibold text-gray-700">生成结果</h3>
+          <h3 class="tool-card-title">生成结果</h3>
           <div class="flex gap-2">
-            <button
-              @click="copyResult"
-              :disabled="!structResult"
-              class="px-3 py-1 bg-blue-500 text-white rounded text-sm hover:bg-blue-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
-            >
+            <button @click="copyResult" :disabled="!structResult" class="btn btn-sm btn-primary">
               复制结果
             </button>
             <button
               @click="downloadResult"
               :disabled="!structResult"
-              class="px-3 py-1 bg-green-500 text-white rounded text-sm hover:bg-green-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+              class="btn btn-sm btn-success"
             >
               下载结果
             </button>

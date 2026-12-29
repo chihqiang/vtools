@@ -1,19 +1,38 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 py-6">
-    <div class="bg-white rounded-lg shadow-md p-6">
+  <div class="tool-page">
+    <div class="contents">
       <!-- 标题 -->
-      <div class="mb-8 text-center">
-        <h1 class="text-2xl font-bold text-gray-800 mb-2">Crontab 表达式解析工具</h1>
-        <p class="text-gray-600">解析、验证和生成 Crontab 表达式的执行时间</p>
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="flex items-center gap-3">
+            <svg
+              class="w-5 h-5 text-blue-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+            <div>
+              <h1 class="tool-title">Crontab 表达式解析工具</h1>
+              <p class="tool-description">解析、验证和生成 Crontab 表达式的执行时间</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- 主要内容区域 -->
       <div class="grid grid-cols-1 gap-8">
         <!-- 上部：输入和操作区域 -->
-        <div class="border border-gray-300 rounded-lg p-6">
+        <div class="tool-card">
           <div class="flex items-center justify-between mb-4 flex-wrap gap-4">
             <div class="flex items-center gap-4">
-              <h3 class="font-semibold text-gray-700">Crontab 表达式</h3>
+              <h3 class="tool-card-title">Crontab 表达式</h3>
               <!-- 格式选择选项卡 -->
               <div class="inline-flex rounded-md shadow-sm" role="group">
                 <button
@@ -43,24 +62,9 @@
               </div>
             </div>
             <div class="flex space-x-2">
-              <button
-                @click="pasteInput"
-                class="px-3 py-2 bg-blue-500 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                粘贴
-              </button>
-              <button
-                @click="copyOutput"
-                class="px-3 py-2 bg-green-500 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                复制
-              </button>
-              <button
-                @click="clearInput"
-                class="px-3 py-2 bg-gray-600 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                清空
-              </button>
+              <button @click="pasteInput" class="btn btn-sm btn-primary">粘贴</button>
+              <button @click="copyOutput" class="btn btn-sm btn-success">复制</button>
+              <button @click="clearInput" class="btn btn-sm btn-neutral">清空</button>
             </div>
           </div>
 
@@ -69,7 +73,7 @@
               <input
                 v-model="cronExpression"
                 :placeholder="inputPlaceholder"
-                class="w-full p-4 font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="tool-input font-mono"
               />
             </div>
           </div>
@@ -77,36 +81,21 @@
           <!-- 操作区域 -->
           <div class="mb-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <button
-                @click="parseCron"
-                class="px-4 py-2 bg-blue-500 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                解析表达式
-              </button>
-              <button
-                @click="generateNextRunTimes"
-                class="px-4 py-2 bg-green-500 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                生成执行时间
-              </button>
-              <button
-                @click="validateCron"
-                class="px-4 py-2 bg-purple-500 text-white rounded text-sm shadow-sm hover:shadow transition-all duration-150"
-              >
-                验证表达式
-              </button>
+              <button @click="parseCron" class="btn btn-primary">解析表达式</button>
+              <button @click="generateNextRunTimes" class="btn btn-success">生成执行时间</button>
+              <button @click="validateCron" class="btn btn-primary">验证表达式</button>
             </div>
           </div>
 
           <!-- 常见Cron表达式示例 -->
           <div>
-            <h3 class="font-semibold text-gray-700 mb-3">常见Cron表达式</h3>
+            <h3 class="tool-card-title mb-3">常见Cron表达式</h3>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
               <button
                 v-for="(example, index) in filteredExpressions"
                 :key="index"
                 @click="useExample(example.expression)"
-                class="px-3 py-2 bg-gray-100 text-gray-700 rounded text-sm hover:bg-gray-200 transition-all duration-150 shadow-sm hover:shadow"
+                class="btn btn-sm btn-secondary"
               >
                 {{ example.description }}
               </button>
@@ -115,8 +104,8 @@
         </div>
 
         <!-- 下部：结果显示区域 -->
-        <div class="border border-gray-300 rounded-lg p-6">
-          <h3 class="font-semibold text-gray-700 mb-3">解析结果</h3>
+        <div class="tool-card">
+          <h3 class="tool-card-title mb-3">解析结果</h3>
 
           <!-- 下一次执行时间 -->
           <div v-if="nextRunTime" class="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
@@ -127,7 +116,7 @@
           <!-- 执行时间列表 -->
           <div v-if="nextRunTimes.length > 0" class="mb-4">
             <p class="text-sm text-gray-600 mb-2">未来执行时间 ({{ nextRunTimes.length }} 次):</p>
-            <div class="border border-gray-300 rounded-lg max-h-[300px] overflow-y-auto">
+            <div class="border border-gray-200 rounded-lg max-h-[300px] overflow-y-auto">
               <table class="w-full">
                 <thead class="bg-gray-50 sticky top-0">
                   <tr>
@@ -166,9 +155,9 @@
 
       <!-- Crontab 命令详解 -->
       <div class="mt-12">
-        <h2 class="text-xl font-bold text-gray-800 mb-4">Crontab 命令详解</h2>
+        <h2 class="tool-title mb-4">Crontab 命令详解</h2>
         <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
-          <h3 class="text-lg font-semibold text-gray-700 mb-3">Crontab 表达式语法</h3>
+          <h3 class="tool-card-title mb-4">Crontab 表达式语法</h3>
           <p class="text-gray-600 mb-4" v-if="cronFormat === CronFormat.FIVE">
             当前使用 5 字段格式（传统格式），由以下字段组成：
           </p>
@@ -177,23 +166,23 @@
           <!-- 5 字段格式文档 -->
           <div v-if="cronFormat === CronFormat.FIVE" class="mb-6">
             <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">分钟</p>
                 <p class="text-xs text-gray-500">0-59</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">小时</p>
                 <p class="text-xs text-gray-500">0-23</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">日期</p>
                 <p class="text-xs text-gray-500">1-31</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">月份</p>
                 <p class="text-xs text-gray-500">1-12</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">星期</p>
                 <p class="text-xs text-gray-500">0-7 (0和7都表示周日)</p>
               </div>
@@ -203,72 +192,72 @@
           <!-- 6 字段格式文档 -->
           <div v-else class="mb-6">
             <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">秒</p>
                 <p class="text-xs text-gray-500">0-59</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">分钟</p>
                 <p class="text-xs text-gray-500">0-59</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">小时</p>
                 <p class="text-xs text-gray-500">0-23</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">日期</p>
                 <p class="text-xs text-gray-500">1-31</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">月份</p>
                 <p class="text-xs text-gray-500">1-12</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">星期</p>
                 <p class="text-xs text-gray-500">0-7 (0和7都表示周日)</p>
               </div>
             </div>
           </div>
 
-          <h3 class="text-lg font-semibold text-gray-700 mb-3">特殊字符说明</h3>
+          <h3 class="tool-card-title mb-4">特殊字符说明</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-medium text-gray-700">*</p>
               <p class="text-xs text-gray-500">匹配任意值</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-medium text-gray-700">/</p>
               <p class="text-xs text-gray-500">步长值，例如 */5 表示每5个单位</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-medium text-gray-700">-</p>
               <p class="text-xs text-gray-500">范围，例如 1-5 表示1到5</p>
             </div>
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white p-3 rounded-lg border border-gray-200">
               <p class="text-sm font-medium text-gray-700">,</p>
               <p class="text-xs text-gray-500">列举值，例如 1,3,5 表示1、3、5</p>
             </div>
           </div>
 
-          <h3 class="text-lg font-semibold text-gray-700 mb-3">示例</h3>
+          <h3 class="tool-card-title mb-4">示例</h3>
 
           <!-- 5 字段格式示例 -->
           <div v-if="cronFormat === CronFormat.FIVE" class="mb-4">
             <h4 class="text-md font-medium text-gray-600 mb-2">5 字段格式示例：</h4>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">* * * * *</p>
                 <p class="text-xs text-gray-500">每分钟执行</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">0 * * * *</p>
                 <p class="text-xs text-gray-500">每小时执行</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">0 0 * * *</p>
                 <p class="text-xs text-gray-500">每天执行</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">0 0 * * 0</p>
                 <p class="text-xs text-gray-500">每周执行</p>
               </div>
@@ -279,19 +268,19 @@
           <div v-else class="mb-4">
             <h4 class="text-md font-medium text-gray-600 mb-2">6 字段格式示例：</h4>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">* * * * * *</p>
                 <p class="text-xs text-gray-500">每秒执行</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">0 * * * * *</p>
                 <p class="text-xs text-gray-500">每分钟执行</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">0 0 * * * *</p>
                 <p class="text-xs text-gray-500">每小时执行</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">*/5 * * * * *</p>
                 <p class="text-xs text-gray-500">每5秒执行</p>
               </div>

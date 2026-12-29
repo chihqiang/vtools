@@ -1,220 +1,235 @@
 <template>
-  <div
-    class="flex flex-col flex-1 min-h-0 bg-white rounded-xl border border-gray-200 overflow-hidden"
-  >
-    <!-- Toolbar -->
-    <div
-      class="flex-shrink-0 flex items-center justify-between px-4 py-2 bg-gray-50 border-b border-gray-200"
-    >
-      <div class="flex items-center gap-3">
-        <button
-          @click="formatBoth"
-          title="格式化 JSON"
-          class="px-3 py-1 text-xs text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
-        >
-          格式化
-        </button>
-        <label class="flex items-center gap-1 text-xs text-gray-500 cursor-pointer select-none">
-          <input type="checkbox" v-model="ignoreWhitespace" class="rounded border-gray-300" />
-          忽略空行
-        </label>
-        <button
-          @click="swapInputs"
-          title="交换左右"
-          class="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <div class="tool-page">
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
               stroke-width="2"
-              d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
+              d="M4 6h16M4 12h16M4 18h16"
             />
           </svg>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button
-          v-if="diffRows.length"
-          @click="toastCopy(formattedText1, 'JSON 1')"
-          class="text-xs text-gray-500 hover:text-blue-600 transition-colors"
-        >
-          复制左
-        </button>
-        <button
-          v-if="diffRows.length"
-          @click="toastCopy(formattedText2, 'JSON 2')"
-          class="text-xs text-gray-500 hover:text-blue-600 transition-colors"
-        >
-          复制右
-        </button>
-        <button
-          @click="clearAll"
-          class="px-2.5 py-1 text-xs text-gray-500 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
-        >
-          清空
-        </button>
-      </div>
-    </div>
-
-    <!-- ============ 输入区（上方，与结果区等高） ============ -->
-    <div
-      class="flex-1 min-h-0 grid grid-cols-2 border-b border-gray-200"
-      style="gap: 1px; background: #e5e7eb"
-    >
-      <!-- JSON 1 -->
-      <div class="flex flex-col bg-white min-h-0">
-        <div
-          class="flex items-center justify-between px-4 py-1.5 border-b border-gray-100 flex-shrink-0"
-        >
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-            <span class="text-sm font-semibold text-gray-700">JSON 1</span>
-            <span
-              v-if="text1.trim()"
-              :class="[
-                'text-xs px-1.5 py-0.5 rounded',
-                jsonError1 ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600',
-              ]"
-            >
-              {{ jsonError1 ? '格式错误' : '有效' }}
-            </span>
+          <div>
+            <h1 class="tool-title">JSON 对比</h1>
+            <p class="tool-description">比较两个 JSON 的差异，高亮显示不同的部分</p>
           </div>
-          <span class="text-xs text-gray-400">{{ lineCount(text1) }} 行</span>
-        </div>
-        <textarea
-          v-model="text1"
-          placeholder="粘贴第一个 JSON..."
-          class="flex-1 w-full p-3 font-mono text-sm resize-none focus:outline-none bg-blue-50/30"
-          spellcheck="false"
-        />
-        <div
-          v-if="jsonError1"
-          class="px-4 py-1 text-xs text-red-500 bg-red-50 border-t border-red-100 flex-shrink-0"
-        >
-          ⚠ {{ jsonError1 }}
-        </div>
-      </div>
-
-      <!-- JSON 2 -->
-      <div class="flex flex-col bg-white min-h-0">
-        <div
-          class="flex items-center justify-between px-4 py-1.5 border-b border-gray-100 flex-shrink-0"
-        >
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-green-500"></span>
-            <span class="text-sm font-semibold text-gray-700">JSON 2</span>
-            <span
-              v-if="text2.trim()"
-              :class="[
-                'text-xs px-1.5 py-0.5 rounded',
-                jsonError2 ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600',
-              ]"
-            >
-              {{ jsonError2 ? '格式错误' : '有效' }}
-            </span>
-          </div>
-          <span class="text-xs text-gray-400">{{ lineCount(text2) }} 行</span>
-        </div>
-        <textarea
-          v-model="text2"
-          placeholder="粘贴第二个 JSON..."
-          class="flex-1 w-full p-3 font-mono text-sm resize-none focus:outline-none bg-green-50/30"
-          spellcheck="false"
-        />
-        <div
-          v-if="jsonError2"
-          class="px-4 py-1 text-xs text-red-500 bg-red-50 border-t border-red-100 flex-shrink-0"
-        >
-          ⚠ {{ jsonError2 }}
         </div>
       </div>
     </div>
-
-    <!-- ============ 结果区（下方，与输入区等高） ============ -->
-    <div class="flex-1 min-h-0 flex flex-col">
-      <!-- Stats bar -->
-      <div
-        class="flex-shrink-0 flex items-center gap-4 px-4 py-1.5 bg-white border-b border-gray-200 text-xs"
-      >
-        <template v-if="diffRows.length">
-          <span class="text-red-600 font-medium">● 删除 {{ stats.removed }}</span>
-          <span class="text-green-600 font-medium">● 新增 {{ stats.added }}</span>
-          <span class="text-amber-600 font-medium">● 修改 {{ stats.modified }}</span>
-          <span class="text-gray-400">{{ stats.unchanged }} 行相同</span>
-        </template>
-        <span v-else class="text-gray-400">输入两个 JSON 后自动对比差异</span>
-      </div>
-
-      <!-- Diff table -->
-      <div ref="diffScrollRef" class="flex-1 min-h-0 overflow-auto">
-        <table v-if="diffRows.length" class="w-full border-collapse text-xs font-mono table-fixed">
-          <tbody>
-            <tr
-              v-for="(row, i) in diffRows"
-              :key="i"
-              :class="{
-                'bg-red-50': row.type === 'removed',
-                'bg-green-50': row.type === 'added',
-                'bg-amber-50': row.type === 'modified',
-              }"
-            >
-              <td
-                class="w-12 text-right pr-2 py-0.5 text-gray-400 select-none border-r border-gray-100 whitespace-nowrap align-top"
-              >
-                {{ row.leftNumber ?? '' }}
-              </td>
-              <td
-                class="px-3 py-0.5 whitespace-pre-wrap break-all border-r border-gray-200 align-top"
-                :class="
-                  row.type === 'removed'
-                    ? 'text-red-700'
-                    : row.type === 'modified'
-                      ? 'text-amber-700'
-                      : 'text-gray-700'
-                "
-              >
-                {{ row.leftContent || ' ' }}
-              </td>
-              <td
-                class="w-12 text-right pr-2 py-0.5 text-gray-400 select-none border-r border-gray-100 whitespace-nowrap align-top"
-              >
-                {{ row.rightNumber ?? '' }}
-              </td>
-              <td
-                class="px-3 py-0.5 whitespace-pre-wrap break-all align-top"
-                :class="
-                  row.type === 'added'
-                    ? 'text-green-700'
-                    : row.type === 'modified'
-                      ? 'text-amber-700'
-                      : 'text-gray-700'
-                "
-              >
-                {{ row.rightContent || ' ' }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <!-- Empty state -->
-        <div v-else class="flex items-center justify-center h-full text-gray-400 text-sm">
-          <div class="text-center">
-            <svg
-              class="w-12 h-12 mx-auto mb-2 opacity-30"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+    <div class="tool-workspace flex-1">
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="flex items-center gap-3">
+          <button
+            @click="formatBoth"
+            title="格式化 JSON"
+            class="px-3 py-1 text-xs text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+          >
+            格式化
+          </button>
+          <label class="flex items-center gap-1 text-xs text-gray-500 cursor-pointer select-none">
+            <input type="checkbox" v-model="ignoreWhitespace" class="rounded border-gray-300" />
+            忽略空行
+          </label>
+          <button
+            @click="swapInputs"
+            title="交换左右"
+            class="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke-width="1.5"
-                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+                stroke-width="2"
+                d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
               />
             </svg>
-            <p>在上方输入两个 JSON 后自动对比差异</p>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            v-if="diffRows.length"
+            @click="toastCopy(formattedText1, 'JSON 1')"
+            class="text-xs text-gray-500 hover:text-blue-600 transition-colors"
+          >
+            复制左
+          </button>
+          <button
+            v-if="diffRows.length"
+            @click="toastCopy(formattedText2, 'JSON 2')"
+            class="text-xs text-gray-500 hover:text-blue-600 transition-colors"
+          >
+            复制右
+          </button>
+          <button
+            @click="clearAll"
+            class="px-2.5 py-1 text-xs text-gray-500 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+          >
+            清空
+          </button>
+        </div>
+      </div>
+
+      <!-- ============ 输入区（上方，与结果区等高） ============ -->
+      <div
+        class="flex-1 min-h-0 grid grid-cols-2 border-b border-gray-200"
+        style="gap: 1px; background: #e5e7eb"
+      >
+        <!-- JSON 1 -->
+        <div class="flex flex-col bg-white min-h-0">
+          <div class="pane-header">
+            <div class="flex items-center gap-2">
+              <span class="pane-dot bg-blue-500"></span>
+              <span class="text-sm tool-card-title">JSON 1</span>
+              <span
+                v-if="text1.trim()"
+                :class="[
+                  'text-xs px-1.5 py-0.5 rounded',
+                  jsonError1 ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600',
+                ]"
+              >
+                {{ jsonError1 ? '格式错误' : '有效' }}
+              </span>
+            </div>
+            <span class="text-xs text-gray-400">{{ lineCount(text1) }} 行</span>
+          </div>
+          <textarea
+            v-model="text1"
+            placeholder="粘贴第一个 JSON..."
+            class="flex-1 w-full p-3 font-mono text-sm resize-none focus:outline-none bg-blue-50/30"
+            spellcheck="false"
+          />
+          <div
+            v-if="jsonError1"
+            class="px-4 py-1 text-xs text-red-500 bg-red-50 border-t border-red-100 flex-shrink-0"
+          >
+            ⚠ {{ jsonError1 }}
+          </div>
+        </div>
+
+        <!-- JSON 2 -->
+        <div class="flex flex-col bg-white min-h-0">
+          <div class="pane-header">
+            <div class="flex items-center gap-2">
+              <span class="pane-dot bg-green-500"></span>
+              <span class="text-sm tool-card-title">JSON 2</span>
+              <span
+                v-if="text2.trim()"
+                :class="[
+                  'text-xs px-1.5 py-0.5 rounded',
+                  jsonError2 ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600',
+                ]"
+              >
+                {{ jsonError2 ? '格式错误' : '有效' }}
+              </span>
+            </div>
+            <span class="text-xs text-gray-400">{{ lineCount(text2) }} 行</span>
+          </div>
+          <textarea
+            v-model="text2"
+            placeholder="粘贴第二个 JSON..."
+            class="flex-1 w-full p-3 font-mono text-sm resize-none focus:outline-none bg-green-50/30"
+            spellcheck="false"
+          />
+          <div
+            v-if="jsonError2"
+            class="px-4 py-1 text-xs text-red-500 bg-red-50 border-t border-red-100 flex-shrink-0"
+          >
+            ⚠ {{ jsonError2 }}
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 结果区（下方，与输入区等高） ============ -->
+      <div class="flex-1 min-h-0 flex flex-col">
+        <!-- Stats bar -->
+        <div
+          class="flex-shrink-0 flex items-center gap-4 px-4 py-1.5 bg-white border-b border-gray-200 text-xs"
+        >
+          <template v-if="diffRows.length">
+            <span class="text-red-600 font-medium">● 删除 {{ stats.removed }}</span>
+            <span class="text-green-600 font-medium">● 新增 {{ stats.added }}</span>
+            <span class="text-amber-600 font-medium">● 修改 {{ stats.modified }}</span>
+            <span class="text-gray-400">{{ stats.unchanged }} 行相同</span>
+          </template>
+          <span v-else class="text-gray-400">输入两个 JSON 后自动对比差异</span>
+        </div>
+
+        <!-- Diff table -->
+        <div ref="diffScrollRef" class="flex-1 min-h-0 overflow-auto">
+          <table
+            v-if="diffRows.length"
+            class="w-full border-collapse text-xs font-mono table-fixed"
+          >
+            <tbody>
+              <tr
+                v-for="(row, i) in diffRows"
+                :key="i"
+                :class="{
+                  'bg-red-50': row.type === 'removed',
+                  'bg-green-50': row.type === 'added',
+                  'bg-amber-50': row.type === 'modified',
+                }"
+              >
+                <td
+                  class="w-12 text-right pr-2 py-0.5 text-gray-400 select-none border-r border-gray-100 whitespace-nowrap align-top"
+                >
+                  {{ row.leftNumber ?? '' }}
+                </td>
+                <td
+                  class="px-3 py-0.5 whitespace-pre-wrap break-all border-r border-gray-200 align-top"
+                  :class="
+                    row.type === 'removed'
+                      ? 'text-red-700'
+                      : row.type === 'modified'
+                        ? 'text-amber-700'
+                        : 'text-gray-700'
+                  "
+                >
+                  {{ row.leftContent || ' ' }}
+                </td>
+                <td
+                  class="w-12 text-right pr-2 py-0.5 text-gray-400 select-none border-r border-gray-100 whitespace-nowrap align-top"
+                >
+                  {{ row.rightNumber ?? '' }}
+                </td>
+                <td
+                  class="px-3 py-0.5 whitespace-pre-wrap break-all align-top"
+                  :class="
+                    row.type === 'added'
+                      ? 'text-green-700'
+                      : row.type === 'modified'
+                        ? 'text-amber-700'
+                        : 'text-gray-700'
+                  "
+                >
+                  {{ row.rightContent || ' ' }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Empty state -->
+          <div v-else class="flex items-center justify-center h-full text-gray-400 text-sm">
+            <div class="text-center">
+              <svg
+                class="w-12 h-12 mx-auto mb-2 opacity-30"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+                />
+              </svg>
+              <p>在上方输入两个 JSON 后自动对比差异</p>
+            </div>
           </div>
         </div>
       </div>

@@ -1,47 +1,51 @@
 <template>
-  <div class="bg-gray-50 rounded-xl border border-gray-200 p-6 flex flex-col h-full">
+  <div class="tool-page">
     <!-- 第一行：标题栏 -->
-    <div class="flex items-center justify-between mb-6 border-b border-gray-200 pb-4">
-      <h3 class="font-semibold text-gray-800 flex items-center gap-2">
-        <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M15 7a2 2 0 012 2h2a2 2 0 012 2v9a2 2 0 01-2 2H7a2 2 0 01-2-2V9a2 2 0 012-2h2m-2 0a2 2 0 012 2v2m0 0a2 2 0 012 2v2m0 0a2 2 0 012 2v2m0 0a2 2 0 012 2v2"
-          ></path>
-        </svg>
-        JWT 在线解析工具
-      </h3>
-      <div class="flex space-x-2">
-        <button
-          @click="pasteInput"
-          class="px-4 py-2 bg-blue-600 text-white rounded-md text-sm hover:bg-blue-700 transition shadow-sm flex items-center gap-2"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-            ></path>
-          </svg>
-          粘贴
-        </button>
-        <button
-          @click="clearInput"
-          class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md text-sm hover:bg-gray-300 transition flex items-center gap-2"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-            ></path>
-          </svg>
-          清空
-        </button>
+    <div class="tool-card">
+      <div class="tool-header">
+        <div>
+          <h1 class="tool-title flex items-center gap-2">
+            <svg
+              class="w-5 h-5 text-blue-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 7a2 2 0 012 2h2a2 2 0 012 2v9a2 2 0 01-2 2H7a2 2 0 01-2-2V9a2 2 0 012-2h2m-2 0a2 2 0 012 2v2m0 0a2 2 0 012 2v2m0 0a2 2 0 012 2v2m0 0a2 2 0 012 2v2"
+              ></path>
+            </svg>
+            JWT 在线解析工具
+          </h1>
+          <p class="tool-description">JWT Token 解析工具，支持解码 Header、Payload 和验证签名</p>
+        </div>
+        <div class="flex space-x-2">
+          <button @click="pasteInput" class="btn btn-primary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+              ></path>
+            </svg>
+            粘贴
+          </button>
+          <button @click="clearInput" class="btn btn-secondary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              ></path>
+            </svg>
+            清空
+          </button>
+        </div>
       </div>
     </div>
 
@@ -53,20 +57,15 @@
             <span class="w-2 h-2 rounded-full bg-blue-500"></span>
             输入 JWT Token
           </h4>
-          <button
-            @click="formatTokenDisplay = !formatTokenDisplay"
-            class="px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-md text-xs hover:bg-indigo-200 transition"
-          >
+          <button @click="formatTokenDisplay = !formatTokenDisplay" class="btn btn-sm btn-soft">
             {{ formatTokenDisplay ? '关闭格式化' : '格式化显示' }}
           </button>
         </div>
-        <div
-          class="border border-gray-300 rounded-lg overflow-hidden flex-1 flex flex-col bg-white shadow-sm"
-        >
+        <div class="tool-card flex-1 overflow-hidden flex flex-col">
           <textarea
             v-model="inputToken"
             placeholder="请输入或粘贴 JWT Token..."
-            class="w-full p-4 font-mono text-sm bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none flex-1 transition"
+            class="tool-input font-mono flex-1 resize-none"
             spellcheck="false"
           ></textarea>
           <div
@@ -77,10 +76,7 @@
           </div>
         </div>
         <div class="flex gap-3 mt-4">
-          <button
-            @click="parseJWT"
-            class="flex-1 px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition shadow-md hover:shadow-lg flex items-center justify-center gap-2"
-          >
+          <button @click="parseJWT" class="btn btn-primary flex-1 py-3">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
@@ -91,10 +87,7 @@
             </svg>
             解析 JWT
           </button>
-          <button
-            @click="verifyJWT"
-            class="flex-1 px-6 py-3 bg-emerald-600 text-white rounded-lg font-medium hover:bg-emerald-700 transition shadow-md hover:shadow-lg flex items-center justify-center gap-2"
-          >
+          <button @click="verifyJWT" class="btn btn-primary flex-1 py-3">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
@@ -251,13 +244,13 @@
 
       <div class="flex-1 flex flex-col min-h-0 overflow-auto">
         <div v-if="parsedData" class="space-y-4">
-          <div class="border border-gray-300 rounded-lg bg-white shadow-sm overflow-hidden">
+          <div class="tool-card overflow-hidden">
             <div class="flex border-b border-gray-200">
               <button
                 @click="activeTab = 'header'"
                 :class="
                   activeTab === 'header'
-                    ? 'bg-indigo-50 text-indigo-700 border-b-2 border-indigo-600'
+                    ? 'bg-blue-50 text-blue-700 border-b-2 border-blue-600'
                     : 'text-gray-600 hover:bg-gray-50'
                 "
                 class="flex-1 px-4 py-3 text-sm font-medium transition-colors flex items-center justify-center gap-2"
@@ -269,7 +262,7 @@
                 @click="activeTab = 'payload'"
                 :class="
                   activeTab === 'payload'
-                    ? 'bg-indigo-50 text-indigo-700 border-b-2 border-indigo-600'
+                    ? 'bg-blue-50 text-blue-700 border-b-2 border-blue-600'
                     : 'text-gray-600 hover:bg-gray-50'
                 "
                 class="flex-1 px-4 py-3 text-sm font-medium transition-colors flex items-center justify-center gap-2"
@@ -281,7 +274,7 @@
                 @click="activeTab = 'signature'"
                 :class="
                   activeTab === 'signature'
-                    ? 'bg-indigo-50 text-indigo-700 border-b-2 border-indigo-600'
+                    ? 'bg-blue-50 text-blue-700 border-b-2 border-blue-600'
                     : 'text-gray-600 hover:bg-gray-50'
                 "
                 class="flex-1 px-4 py-3 text-sm font-medium transition-colors flex items-center justify-center gap-2"
@@ -298,13 +291,13 @@
                   <div class="flex gap-2">
                     <button
                       @click="showFormattedTime = !showFormattedTime"
-                      class="px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-md text-xs hover:bg-indigo-200 transition"
+                      class="btn btn-sm btn-soft"
                     >
                       {{ showFormattedTime ? '显示时间戳' : '显示时间' }}
                     </button>
                     <button
                       @click="copyToClipboard(parsedData.header)"
-                      class="px-3 py-1.5 bg-gray-100 text-gray-700 rounded-md text-xs hover:bg-gray-200 transition flex items-center gap-1"
+                      class="btn btn-sm btn-secondary flex items-center gap-1"
                     >
                       <svg
                         class="w-3.5 h-3.5"
@@ -369,13 +362,13 @@
                   <div class="flex gap-2">
                     <button
                       @click="showFormattedTime = !showFormattedTime"
-                      class="px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-md text-xs hover:bg-indigo-200 transition"
+                      class="btn btn-sm btn-soft"
                     >
                       {{ showFormattedTime ? '显示时间戳' : '显示时间' }}
                     </button>
                     <button
                       @click="copyToClipboard(parsedData.payload)"
-                      class="px-3 py-1.5 bg-gray-100 text-gray-700 rounded-md text-xs hover:bg-gray-200 transition flex items-center gap-1"
+                      class="btn btn-sm btn-secondary flex items-center gap-1"
                     >
                       <svg
                         class="w-3.5 h-3.5"
@@ -425,14 +418,14 @@
                     <h5 class="text-sm font-medium text-gray-600">JSON 编辑</h5>
                     <button
                       @click="applyPayloadEdit"
-                      class="px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-md text-xs hover:bg-indigo-200 transition flex items-center gap-1"
+                      class="btn btn-sm btn-soft flex items-center gap-1"
                     >
                       应用修改
                     </button>
                   </div>
                   <textarea
                     v-model="editablePayload"
-                    class="w-full h-[150px] p-3 font-mono text-xs bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                    class="tool-input h-[150px] font-mono text-xs resize-none"
                     spellcheck="false"
                     placeholder="编辑 Payload JSON..."
                   ></textarea>
@@ -444,7 +437,7 @@
                   <h4 class="font-medium text-gray-700">Signature 内容</h4>
                   <button
                     @click="copyToClipboard(parsedData.signature)"
-                    class="px-3 py-1.5 bg-gray-100 text-gray-700 rounded-md text-xs hover:bg-gray-200 transition flex items-center gap-1"
+                    class="btn btn-sm btn-secondary flex items-center gap-1"
                   >
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path
@@ -468,20 +461,17 @@
             </div>
           </div>
 
-          <div class="border border-indigo-300 rounded-lg p-4 bg-indigo-50 shadow-sm">
+          <div class="border border-blue-300 rounded-lg p-4 bg-blue-50 shadow-sm">
             <div class="flex items-center justify-between mb-3">
               <h4 class="font-medium text-gray-700 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
                 重新生成 Token
               </h4>
             </div>
             <div class="space-y-3">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">签名算法</label>
-                <select
-                  v-model="generateConfig.algorithm"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                >
+                <label class="tool-label">签名算法</label>
+                <select v-model="generateConfig.algorithm" class="tool-input">
                   <optgroup
                     v-for="group in algorithmGroups"
                     :key="group.label"
@@ -498,42 +488,35 @@
                 </select>
               </div>
               <div v-if="isSymmetricAlgorithm">
-                <label class="block text-sm font-medium text-gray-700 mb-1">签名密钥</label>
+                <label class="tool-label">签名密钥</label>
                 <input
                   v-model="generateConfig.secret"
                   type="text"
                   placeholder="请输入签名密钥..."
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  class="tool-input"
                 />
               </div>
               <div v-else>
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1"
-                    >私钥 (PEM 格式)</label
-                  >
+                  <label class="tool-label">私钥 (PEM 格式)</label>
                   <textarea
                     v-model="generateConfig.privateKey"
                     placeholder="-----BEGIN PRIVATE KEY-----..."
-                    class="w-full h-24 px-3 py-2 border border-gray-300 rounded-md text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none font-mono text-xs"
+                    class="tool-input h-24 resize-none font-mono text-xs"
                     spellcheck="false"
                   ></textarea>
                 </div>
                 <div class="mt-3">
-                  <label class="block text-sm font-medium text-gray-700 mb-1"
-                    >公钥 (PEM 格式)</label
-                  >
+                  <label class="tool-label">公钥 (PEM 格式)</label>
                   <textarea
                     v-model="generateConfig.publicKey"
                     placeholder="-----BEGIN PUBLIC KEY-----..."
-                    class="w-full h-24 px-3 py-2 border border-gray-300 rounded-md text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none font-mono text-xs"
+                    class="tool-input h-24 resize-none font-mono text-xs"
                     spellcheck="false"
                   ></textarea>
                 </div>
               </div>
-              <button
-                @click="generateJWT"
-                class="w-full px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition shadow-md hover:shadow-lg flex items-center justify-center gap-2"
-              >
+              <button @click="generateJWT" class="btn btn-primary w-full py-3">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     stroke-linecap="round"
@@ -618,37 +601,37 @@
     </div>
 
     <!-- 第三行：JWT 参数说明 -->
-    <div class="mt-8 border border-indigo-200 rounded-lg p-4 bg-indigo-50 shadow-sm">
+    <div class="mt-8 border border-blue-200 rounded-lg p-4 bg-blue-50 shadow-sm">
       <div class="flex items-center justify-between mb-3">
         <h4 class="font-medium text-gray-700 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
           JWT 参数说明
         </h4>
       </div>
       <div class="space-y-4">
         <div>
-          <h5 class="text-sm font-semibold text-gray-800 mb-2">Header (头部)</h5>
+          <h5 class="text-sm tool-title mb-2">Header (头部)</h5>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
             <div class="bg-white p-2 rounded border border-gray-200">
-              <span class="font-medium text-indigo-700">alg</span>
+              <span class="font-medium text-blue-700">alg</span>
               <span class="text-gray-600 ml-1">签名算法</span>
             </div>
             <div class="bg-white p-2 rounded border border-gray-200">
-              <span class="font-medium text-indigo-700">typ</span>
+              <span class="font-medium text-blue-700">typ</span>
               <span class="text-gray-600 ml-1">令牌类型</span>
             </div>
             <div class="bg-white p-2 rounded border border-gray-200">
-              <span class="font-medium text-indigo-700">kid</span>
+              <span class="font-medium text-blue-700">kid</span>
               <span class="text-gray-600 ml-1">密钥ID</span>
             </div>
             <div class="bg-white p-2 rounded border border-gray-200">
-              <span class="font-medium text-indigo-700">cty</span>
+              <span class="font-medium text-blue-700">cty</span>
               <span class="text-gray-600 ml-1">内容类型</span>
             </div>
           </div>
         </div>
         <div>
-          <h5 class="text-sm font-semibold text-gray-800 mb-2">Payload (载荷) - 标准声明</h5>
+          <h5 class="text-sm tool-title mb-2">Payload (载荷) - 标准声明</h5>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
             <div class="bg-white p-2 rounded border border-gray-200">
               <span class="font-medium text-green-700">iss</span>
@@ -685,7 +668,7 @@
           </div>
         </div>
         <div>
-          <h5 class="text-sm font-semibold text-gray-800 mb-2">时间戳说明</h5>
+          <h5 class="text-sm tool-title mb-2">时间戳说明</h5>
           <div class="bg-white p-3 rounded border border-gray-200 text-xs text-gray-700">
             <p class="mb-1">
               JWT 中的时间戳（exp、iat、nbf）使用的是

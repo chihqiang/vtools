@@ -18,7 +18,7 @@
       <div class="mb-8 relative">
         <div class="relative inline-block">
           <h1
-            class="text-[180px] font-black from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent leading-none select-none animate-pulse"
+            class="text-[180px] font-black bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent leading-none select-none animate-pulse"
           >
             404
           </h1>
@@ -53,10 +53,7 @@
       </p>
 
       <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-        <RouterLink
-          to="/"
-          class="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white font-bold text-lg rounded-2xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 transform"
-        >
+        <RouterLink to="/" class="btn btn-primary px-8 py-4 text-lg">
           <svg
             class="w-6 h-6 group-hover:-translate-x-1 transition-transform"
             fill="none"
@@ -73,10 +70,7 @@
           返回首页
         </RouterLink>
 
-        <button
-          @click="goBack"
-          class="group inline-flex items-center gap-3 px-8 py-4 bg-white text-gray-700 font-bold text-lg rounded-2xl border-2 border-gray-200 hover:border-purple-400 hover:shadow-xl hover:scale-105 transition-all duration-300 transform"
-        >
+        <button @click="goBack" class="btn btn-secondary px-8 py-4 text-lg">
           <svg
             class="w-6 h-6 group-hover:rotate-180 transition-transform duration-300"
             fill="none"
@@ -94,11 +88,11 @@
         </button>
       </div>
 
-      <div class="mt-16 bg-white/60 backdrop-blur-sm rounded-2xl p-8 shadow-xl">
+      <div class="tool-card mt-16">
         <p class="text-sm font-semibold text-gray-500 mb-4 uppercase tracking-wider">您可以尝试</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div
-            class="flex items-center gap-3 p-3 from-blue-50 to-blue-100 rounded-xl hover:shadow-md transition-all duration-300"
+            class="flex items-center gap-3 p-3 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl hover:shadow-md transition-all duration-300"
           >
             <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
               <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -114,7 +108,7 @@
           </div>
 
           <div
-            class="flex items-center gap-3 p-3 from-purple-50 to-purple-100 rounded-xl hover:shadow-md transition-all duration-300"
+            class="flex items-center gap-3 p-3 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl hover:shadow-md transition-all duration-300"
           >
             <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center">
               <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -130,7 +124,7 @@
           </div>
 
           <div
-            class="flex items-center gap-3 p-3 from-pink-50 to-pink-100 rounded-xl hover:shadow-md transition-all duration-300"
+            class="flex items-center gap-3 p-3 bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl hover:shadow-md transition-all duration-300"
           >
             <div class="w-10 h-10 bg-pink-500 rounded-lg flex items-center justify-center">
               <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -149,7 +143,7 @@
             href="https://github.com/chihqiang/vtools/issues/new"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center gap-3 p-3 from-green-50 to-green-100 rounded-xl hover:shadow-md transition-all duration-300 cursor-pointer"
+            class="flex items-center gap-3 p-3 bg-gradient-to-br from-green-50 to-green-100 rounded-xl hover:shadow-md transition-all duration-300 cursor-pointer"
           >
             <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
               <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">

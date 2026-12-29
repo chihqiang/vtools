@@ -1,11 +1,11 @@
 <template>
-  <div class="h-full p-6 flex flex-col bg-gray-50 border border-gray-200 rounded-xl">
+  <div class="tool-page">
     <!-- Header -->
-    <div class="bg-white/90 backdrop-blur-sm rounded-xl shadow-sm p-4 md:p-6 mb-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="tool-card">
+      <div class="tool-header">
         <div class="flex items-center gap-3">
           <svg
-            class="w-8 h-8 text-blue-600"
+            class="tool-header-icon"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -13,7 +13,8 @@
           >
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
-          <h1 class="text-xl md:text-2xl font-bold text-gray-900">二维码生成器</h1>
+          <h1 class="tool-title">二维码生成器</h1>
+          <p class="tool-description">生成自定义二维码，支持文本、网址、WiFi 等多种类型</p>
         </div>
       </div>
     </div>
@@ -21,8 +22,8 @@
     <!-- 主要内容区域 -->
     <div class="flex flex-col lg:flex-row gap-6">
       <!-- 左侧：二维码设置 -->
-      <div class="flex-2 bg-white rounded-xl shadow-sm p-4 md:p-6">
-        <h2 class="text-lg font-semibold text-gray-900 mb-6">二维码设置</h2>
+      <div class="flex-[2] tool-card">
+        <h2 class="tool-card-title mb-5">二维码设置</h2>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- 左侧：二维码类型列表 -->
@@ -64,23 +65,23 @@
             <div class="space-y-6">
               <!-- 文本输入 -->
               <div v-if="qrType === 'text'">
-                <label class="block text-sm font-medium text-gray-700 mb-2">输入内容</label>
+                <label class="tool-label">输入内容</label>
                 <textarea
                   v-model="inputText"
                   placeholder="请输入要生成二维码的内容"
                   rows="4"
-                  class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white resize-y"
+                  class="tool-input resize-y"
                 ></textarea>
               </div>
 
               <!-- URL输入 -->
               <div v-if="qrType === 'url'">
-                <label class="block text-sm font-medium text-gray-700 mb-2">网址链接</label>
+                <label class="tool-label">网址链接</label>
                 <input
                   v-model="urlData"
                   type="url"
                   placeholder="https://example.com"
-                  class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                  class="tool-input"
                 />
               </div>
 
@@ -88,102 +89,102 @@
               <div v-if="qrType === 'contact'" class="space-y-4">
                 <div class="grid grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">姓名</label>
+                    <label class="tool-label">姓名</label>
                     <input
                       v-model="contactData.name"
                       type="text"
                       placeholder="张三"
-                      class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                      class="tool-input"
                     />
                   </div>
                   <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">公司</label>
+                    <label class="tool-label">公司</label>
                     <input
                       v-model="contactData.company"
                       type="text"
                       placeholder="XX公司"
-                      class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                      class="tool-input"
                     />
                   </div>
                 </div>
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-2">职位</label>
+                  <label class="tool-label">职位</label>
                   <input
                     v-model="contactData.title"
                     type="text"
                     placeholder="产品经理"
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                    class="tool-input"
                   />
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">电话</label>
+                    <label class="tool-label">电话</label>
                     <input
                       v-model="contactData.phone"
                       type="tel"
                       placeholder="13800138000"
-                      class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                      class="tool-input"
                     />
                   </div>
                   <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">邮箱</label>
+                    <label class="tool-label">邮箱</label>
                     <input
                       v-model="contactData.email"
                       type="email"
                       placeholder="zhangsan@example.com"
-                      class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                      class="tool-input"
                     />
                   </div>
                 </div>
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-2">地址</label>
+                  <label class="tool-label">地址</label>
                   <input
                     v-model="contactData.address"
                     type="text"
                     placeholder="北京市朝阳区"
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                    class="tool-input"
                   />
                 </div>
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-2">网站</label>
+                  <label class="tool-label">网站</label>
                   <input
                     v-model="contactData.url"
                     type="url"
                     placeholder="https://example.com"
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                    class="tool-input"
                   />
                 </div>
               </div>
 
               <!-- 电话输入 -->
               <div v-if="qrType === 'phone'">
-                <label class="block text-sm font-medium text-gray-700 mb-2">电话号码</label>
+                <label class="tool-label">电话号码</label>
                 <input
                   v-model="phoneData"
                   type="tel"
                   placeholder="13800138000"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  class="tool-input"
                 />
               </div>
 
               <!-- 短信输入 -->
               <div v-if="qrType === 'sms'" class="space-y-3">
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1">电话号码</label>
+                  <label class="tool-label">电话号码</label>
                   <input
                     v-model="smsData.phone"
                     type="tel"
                     placeholder="13800138000"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    class="tool-input"
                   />
                 </div>
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1">短信内容</label>
+                  <label class="tool-label">短信内容</label>
                   <textarea
                     v-model="smsData.content"
                     placeholder="请输入短信内容"
                     rows="3"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-y"
+                    class="tool-input resize-y"
                   ></textarea>
                 </div>
               </div>
@@ -191,30 +192,30 @@
               <!-- 邮件输入 -->
               <div v-if="qrType === 'email'" class="space-y-3">
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1">邮箱地址</label>
+                  <label class="tool-label">邮箱地址</label>
                   <input
                     v-model="emailData.address"
                     type="email"
                     placeholder="zhangsan@example.com"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    class="tool-input"
                   />
                 </div>
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1">邮件主题</label>
+                  <label class="tool-label">邮件主题</label>
                   <input
                     v-model="emailData.subject"
                     type="text"
                     placeholder="邮件主题"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    class="tool-input"
                   />
                 </div>
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1">邮件内容</label>
+                  <label class="tool-label">邮件内容</label>
                   <textarea
                     v-model="emailData.body"
                     placeholder="请输入邮件内容"
                     rows="3"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-y"
+                    class="tool-input resize-y"
                   ></textarea>
                 </div>
               </div>
@@ -222,22 +223,17 @@
               <!-- Wi-Fi输入 -->
               <div v-if="qrType === 'wifi'" class="space-y-3">
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1"
-                    >SSID (无线网络名称)</label
-                  >
+                  <label class="tool-label">SSID (无线网络名称)</label>
                   <input
                     v-model="wifiData.ssid"
                     type="text"
                     placeholder="MyWiFi"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    class="tool-input"
                   />
                 </div>
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1">加密类型</label>
-                  <select
-                    v-model="wifiData.encryption"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  >
+                  <label class="tool-label">加密类型</label>
+                  <select v-model="wifiData.encryption" class="tool-input">
                     <option value="WPA">WPA/WPA2</option>
                     <option value="WEP">WEP</option>
                     <option value="">无加密</option>
@@ -249,7 +245,7 @@
                     v-model="wifiData.password"
                     type="password"
                     placeholder="请输入Wi-Fi密码"
-                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white shadow-sm hover:border-gray-300 transition-all"
+                    class="tool-input"
                   />
                 </div>
                 <div class="flex items-center">
@@ -263,7 +259,7 @@
                 <button
                   @click="generateQrCode"
                   :disabled="generating"
-                  class="w-full px-6 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-medium shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center"
+                  class="btn btn-primary w-full py-3"
                 >
                   <svg
                     v-if="!generating"
@@ -302,8 +298,8 @@
       </div>
 
       <!-- 右侧：二维码预览 -->
-      <div class="flex-1 bg-white rounded-xl shadow-sm p-4 md:p-6 min-w-[300px]">
-        <h2 class="text-lg font-semibold text-gray-900 mb-6">二维码预览</h2>
+      <div class="flex-1 tool-card min-w-[300px]">
+        <h2 class="tool-card-title mb-5">二维码预览</h2>
 
         <div class="space-y-6">
           <!-- 二维码预览区域 -->
@@ -392,7 +388,7 @@
           <div class="flex flex-col sm:flex-row gap-3">
             <button
               @click="downloadQrCode"
-              class="flex-1 px-6 py-3.5 bg-blue-600 text-white rounded-xl font-medium shadow-lg hover:shadow-xl hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2"
+              class="btn btn-primary flex-1 py-3"
               :disabled="!generatedQrCode"
             >
               <svg
@@ -412,7 +408,7 @@
             </button>
             <button
               @click="copyQrCode"
-              class="flex-1 px-6 py-3.5 bg-blue-600 text-white rounded-xl font-medium shadow-lg hover:shadow-xl hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2"
+              class="btn btn-primary flex-1 py-3"
               :disabled="!generatedQrCode"
             >
               <svg
@@ -447,12 +443,7 @@
                 @change="handleLogoUpload"
                 class="hidden"
               />
-              <button
-                @click="triggerLogoInput"
-                class="mb-2 px-6 py-2.5 bg-blue-600 text-white rounded-xl font-medium shadow-md hover:shadow-lg hover:bg-blue-700 transition-all duration-300 text-sm"
-              >
-                选择Logo
-              </button>
+              <button @click="triggerLogoInput" class="btn btn-primary mb-2">选择Logo</button>
               <p class="text-sm text-gray-500">支持 JPG, PNG 等格式</p>
               <p class="text-sm text-gray-400 mt-1">或直接拖放图片到此处</p>
 
@@ -495,11 +486,8 @@
               <div class="grid grid-cols-2 gap-4">
                 <!-- 尺寸 -->
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-2">尺寸</label>
-                  <select
-                    v-model="qrSize"
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
-                  >
+                  <label class="tool-label">尺寸</label>
+                  <select v-model="qrSize" class="tool-input">
                     <option value="128">128x128</option>
                     <option value="256">256x256</option>
                     <option value="384">384x384</option>
@@ -509,11 +497,8 @@
 
                 <!-- 纠错级别 -->
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-2">纠错级别</label>
-                  <select
-                    v-model="errorCorrection"
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
-                  >
+                  <label class="tool-label">纠错级别</label>
+                  <select v-model="errorCorrection" class="tool-input">
                     <option value="L">L (7%)</option>
                     <option value="M">M (15%)</option>
                     <option value="Q">Q (25%)</option>
@@ -523,19 +508,19 @@
 
                 <!-- 边距 -->
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-2">边距</label>
+                  <label class="tool-label">边距</label>
                   <input
                     v-model.number="margin"
                     type="number"
                     min="0"
                     max="20"
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                    class="tool-input"
                   />
                 </div>
 
                 <!-- 前景色 -->
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-2">前景色</label>
+                  <label class="tool-label">前景色</label>
                   <div class="flex items-center gap-2">
                     <input
                       v-model="foregroundColor"
@@ -553,7 +538,7 @@
 
                 <!-- 背景色 -->
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-2">背景色</label>
+                  <label class="tool-label">背景色</label>
                   <div class="flex items-center gap-2">
                     <input
                       v-model="backgroundColor"

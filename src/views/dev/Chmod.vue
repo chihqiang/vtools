@@ -1,59 +1,64 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 py-6">
-    <div class="bg-white rounded-lg shadow-md p-6">
+  <div class="tool-page">
+    <div class="contents">
       <!-- 页面标题 -->
-      <div class="mb-8 text-center">
-        <h1 class="text-2xl font-bold text-gray-800 mb-2">Chmod 权限计算器</h1>
-        <p class="text-gray-600">Linux 文件权限计算工具，支持八进制和符号表示</p>
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="flex items-center gap-3">
+            <svg
+              class="w-5 h-5 text-blue-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+            <div>
+              <h1 class="tool-title">Chmod 权限计算器</h1>
+              <p class="tool-description">Linux 文件权限计算工具，支持八进制和符号表示</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- 权限设置 -->
-      <div class="border border-gray-300 rounded-lg p-6 mb-8">
-        <h2 class="text-lg font-semibold text-gray-700 mb-4">权限设置</h2>
+      <div class="tool-card">
+        <h2 class="tool-card-title mb-4">权限设置</h2>
 
         <!-- 权限输入 -->
         <div class="mb-6">
           <h3 class="text-md font-medium text-gray-600 mb-2">输入权限</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-medium text-gray-600 mb-1"
-                >八进制表示 (例如: 755)</label
-              >
+              <label class="tool-label">八进制表示 (例如: 755)</label>
               <div class="flex gap-2">
                 <input
                   type="text"
                   v-model="permissionInput"
                   @input="parsePermissionInput"
                   placeholder="输入八进制权限，如 755"
-                  class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  class="flex-1 tool-input"
                 />
-                <button
-                  @click="clearPermissionInput"
-                  class="px-4 py-2 bg-gray-600 text-white rounded-md shadow-sm hover:shadow transition-all duration-150"
-                >
-                  清除
-                </button>
+                <button @click="clearPermissionInput" class="btn btn-neutral">清除</button>
               </div>
               <p v-if="permissionError" class="mt-1 text-sm text-red-600">{{ permissionError }}</p>
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-600 mb-1"
-                >符号表示 (例如: rwxr-xr-x)</label
-              >
+              <label class="tool-label">符号表示 (例如: rwxr-xr-x)</label>
               <div class="flex gap-2">
                 <input
                   type="text"
                   v-model="symbolicInput"
                   @input="parseSymbolicInput"
                   placeholder="输入符号权限，如 rwxr-xr-x"
-                  class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  class="flex-1 tool-input"
                 />
-                <button
-                  @click="clearSymbolicInput"
-                  class="px-4 py-2 bg-gray-600 text-white rounded-md shadow-sm hover:shadow transition-all duration-150"
-                >
-                  清除
-                </button>
+                <button @click="clearSymbolicInput" class="btn btn-neutral">清除</button>
               </div>
               <p v-if="symbolicError" class="mt-1 text-sm text-red-600">{{ symbolicError }}</p>
             </div>
@@ -62,7 +67,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- 用户权限 -->
-          <div class="border border-gray-300 rounded-lg p-4 shadow-sm">
+          <div class="tool-panel">
             <h3 class="font-medium text-center text-gray-700 mb-3">用户 (u)</h3>
             <div class="space-y-2">
               <label class="flex items-center gap-2">
@@ -93,7 +98,7 @@
           </div>
 
           <!-- 组权限 -->
-          <div class="border border-gray-300 rounded-lg p-4 shadow-sm">
+          <div class="tool-panel">
             <h3 class="font-medium text-center text-gray-700 mb-3">组 (g)</h3>
             <div class="space-y-2">
               <label class="flex items-center gap-2">
@@ -124,7 +129,7 @@
           </div>
 
           <!-- 其他权限 -->
-          <div class="border border-gray-300 rounded-lg p-4 shadow-sm">
+          <div class="tool-panel">
             <h3 class="font-medium text-center text-gray-700 mb-3">其他 (o)</h3>
             <div class="space-y-2">
               <label class="flex items-center gap-2">
@@ -157,14 +162,14 @@
       </div>
 
       <!-- 权限预设 -->
-      <div class="border border-gray-300 rounded-lg p-6 mb-8">
-        <h2 class="text-lg font-semibold text-gray-700 mb-3">常见权限预设</h2>
+      <div class="tool-card">
+        <h2 class="tool-card-title mb-4">常见权限预设</h2>
         <div class="flex flex-wrap gap-2">
           <button
             v-for="preset in permissionPresets"
             :key="preset.value"
             @click="applyPreset(preset.value)"
-            class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-all duration-150 shadow-sm hover:shadow"
+            class="btn btn-secondary"
           >
             {{ preset.label }} ({{ preset.value }})
           </button>
@@ -174,7 +179,7 @@
       <!-- 权限显示 -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
         <!-- 八进制表示 -->
-        <div class="border border-gray-300 rounded-lg p-5 shadow-sm">
+        <div class="tool-panel">
           <h2 class="text-md font-medium text-gray-600 mb-3">八进制表示</h2>
           <div class="text-3xl font-mono font-bold text-center p-4 bg-gray-50 rounded">
             {{ octalPermission }}
@@ -182,7 +187,7 @@
         </div>
 
         <!-- 符号表示 -->
-        <div class="border border-gray-300 rounded-lg p-5 shadow-sm">
+        <div class="tool-panel">
           <h2 class="text-md font-medium text-gray-600 mb-3">符号表示</h2>
           <div class="text-3xl font-mono font-bold text-center p-4 bg-gray-50 rounded">
             {{ symbolicPermission }}
@@ -193,43 +198,33 @@
       <!-- 命令生成 -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
         <!-- 文件命令 -->
-        <div class="border border-gray-300 rounded-lg p-5 shadow-sm">
+        <div class="tool-panel">
           <h2 class="text-md font-medium text-gray-600 mb-3">文件命令</h2>
           <div class="flex flex-col gap-2">
             <code class="flex-1 p-3 bg-gray-50 rounded font-mono text-gray-700">
               chmod {{ octalPermission }} filename
             </code>
-            <button
-              @click="copyCommand('file')"
-              class="px-4 py-2 bg-green-500 text-white rounded-md shadow-sm hover:shadow transition-all duration-150"
-            >
-              复制命令
-            </button>
+            <button @click="copyCommand('file')" class="btn btn-success">复制命令</button>
           </div>
         </div>
 
         <!-- 目录命令 -->
-        <div class="border border-gray-300 rounded-lg p-5 shadow-sm">
+        <div class="tool-panel">
           <h2 class="text-md font-medium text-gray-600 mb-3">目录命令</h2>
           <div class="flex flex-col gap-2">
             <code class="flex-1 p-3 bg-gray-50 rounded font-mono text-gray-700">
               chmod -R {{ octalPermission }} directory
             </code>
-            <button
-              @click="copyCommand('dir')"
-              class="px-4 py-2 bg-green-500 text-white rounded-md shadow-sm hover:shadow transition-all duration-150"
-            >
-              复制命令
-            </button>
+            <button @click="copyCommand('dir')" class="btn btn-success">复制命令</button>
           </div>
         </div>
       </div>
 
       <!-- chmod 命令详解 -->
       <div class="mt-12">
-        <h2 class="text-xl font-bold text-gray-800 mb-4">chmod 命令详解</h2>
+        <h2 class="tool-title mb-4">chmod 命令详解</h2>
         <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
-          <h3 class="text-lg font-semibold text-gray-700 mb-3">chmod 命令语法</h3>
+          <h3 class="tool-card-title mb-4">chmod 命令语法</h3>
           <p class="text-gray-600 mb-4">chmod 命令用于修改文件或目录的权限。</p>
           <div class="mb-6">
             <h3 class="text-md font-medium text-gray-600 mb-2">基本语法</h3>
@@ -244,15 +239,15 @@
           <div class="mb-6">
             <h3 class="text-md font-medium text-gray-600 mb-2">八进制权限表示</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">4</p>
                 <p class="text-xs text-gray-500">读权限 (r)</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">2</p>
                 <p class="text-xs text-gray-500">写权限 (w)</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">1</p>
                 <p class="text-xs text-gray-500">执行权限 (x)</p>
               </div>
@@ -267,19 +262,19 @@
           <div class="mb-6">
             <h3 class="text-md font-medium text-gray-600 mb-2">符号权限表示</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">u</p>
                 <p class="text-xs text-gray-500">用户（文件所有者）</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">g</p>
                 <p class="text-xs text-gray-500">组（文件所属组）</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">o</p>
                 <p class="text-xs text-gray-500">其他用户</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">a</p>
                 <p class="text-xs text-gray-500">所有用户（u+g+o）</p>
               </div>
@@ -290,15 +285,15 @@
           <div class="mb-6">
             <h3 class="text-md font-medium text-gray-600 mb-2">常用选项</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">-R</p>
                 <p class="text-xs text-gray-500">递归应用权限到目录及其所有子内容</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">-v</p>
                 <p class="text-xs text-gray-500">显示详细信息</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-medium text-gray-700">-c</p>
                 <p class="text-xs text-gray-500">只显示权限变更的文件</p>
               </div>
@@ -309,19 +304,19 @@
           <div>
             <h3 class="text-md font-medium text-gray-600 mb-2">示例</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">chmod 755 file</p>
                 <p class="text-xs text-gray-500">设置文件权限为 rwxr-xr-x</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">chmod -R 755 dir</p>
                 <p class="text-xs text-gray-500">递归设置目录权限为 rwxr-xr-x</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">chmod u+x file</p>
                 <p class="text-xs text-gray-500">为文件所有者添加执行权限</p>
               </div>
-              <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+              <div class="bg-white p-3 rounded-lg border border-gray-200">
                 <p class="text-sm font-mono text-gray-700">chmod go-w file</p>
                 <p class="text-xs text-gray-500">移除组和其他用户的写权限</p>
               </div>

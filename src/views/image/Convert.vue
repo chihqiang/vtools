@@ -1,13 +1,13 @@
 <template>
-  <div class="h-full p-6 flex flex-col bg-gray-50 border border-gray-200 rounded-xl">
+  <div class="tool-page">
     <!-- 图片预览组件 -->
     <ImagePreview :image-url="previewImage" @close="previewImage = ''" />
     <!-- Header -->
-    <div class="bg-white/90 backdrop-blur-sm rounded-xl shadow-sm p-4 md:p-6 mb-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="tool-card">
+      <div class="tool-header">
         <div class="flex items-center gap-3">
           <svg
-            class="w-8 h-8 text-blue-600"
+            class="tool-header-icon"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -17,7 +17,8 @@
             <circle cx="8.5" cy="8.5" r="1.5"></circle>
             <polyline points="21 15 16 10 5 21"></polyline>
           </svg>
-          <h1 class="text-xl md:text-2xl font-bold text-gray-900">图片格式转换</h1>
+          <h1 class="tool-title">图片格式转换</h1>
+          <p class="tool-description">支持 JPG、PNG、WebP、GIF 格式互相转换</p>
         </div>
       </div>
     </div>
@@ -25,12 +26,12 @@
     <!-- 主要内容区域 -->
     <div class="flex flex-col lg:flex-row gap-6">
       <!-- 左侧：上传和设置 -->
-      <div class="flex-1 bg-white rounded-xl shadow-sm p-4 md:p-6">
-        <h2 class="text-lg font-semibold text-gray-900 mb-6">上传设置</h2>
+      <div class="flex-1 tool-card">
+        <h2 class="tool-card-title mb-5">上传设置</h2>
 
         <!-- 图片上传区域 -->
         <div class="mb-6">
-          <label class="block text-sm font-medium text-gray-700 mb-2">上传图片</label>
+          <label class="tool-label">上传图片</label>
           <!-- 上传前的提示 -->
           <div
             v-if="!originalImage"
@@ -89,7 +90,7 @@
 
         <!-- 目标格式选择 -->
         <div class="mb-6">
-          <label class="block text-sm font-medium text-gray-700 mb-2">目标格式</label>
+          <label class="tool-label">目标格式</label>
           <div class="flex flex-wrap gap-4">
             <div v-for="format in supportedFormats" :key="format.value" class="flex items-center">
               <input
@@ -108,11 +109,11 @@
 
         <!-- 尺寸设置 -->
         <div class="mb-6">
-          <label class="block text-sm font-medium text-gray-700 mb-2">尺寸设置</label>
+          <label class="tool-label">尺寸设置</label>
 
           <!-- 自定义尺寸 -->
           <div class="mb-4">
-            <label class="block text-xs text-gray-500 mb-1">自定义尺寸</label>
+            <label class="block text-xs font-medium text-gray-500 mb-1">自定义尺寸</label>
             <div class="flex gap-4">
               <div class="flex-1">
                 <input
@@ -120,7 +121,7 @@
                   v-model.number="customWidth"
                   min="1"
                   placeholder="原始宽度"
-                  class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  class="tool-input"
                 />
               </div>
               <div class="flex-1">
@@ -129,7 +130,7 @@
                   v-model.number="customHeight"
                   min="1"
                   placeholder="原始高度"
-                  class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  class="tool-input"
                 />
               </div>
             </div>
@@ -137,7 +138,7 @@
 
           <!-- 常见尺寸预设 -->
           <div>
-            <label class="block text-xs text-gray-500 mb-1">常见尺寸</label>
+            <label class="block text-xs font-medium text-gray-500 mb-1">常见尺寸</label>
             <div class="flex flex-wrap gap-2">
               <button
                 v-for="size in commonSizes"
@@ -166,7 +167,7 @@
         <button
           @click="convertImage"
           :disabled="!originalImage || isConverting"
-          class="w-full bg-blue-600 text-white py-3 px-4 rounded-md hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors relative overflow-hidden"
+          class="btn btn-primary w-full py-3 relative overflow-hidden"
         >
           <!-- 加载状态 -->
           <div
@@ -186,8 +187,8 @@
       </div>
 
       <!-- 右侧：预览和下载 -->
-      <div class="flex-1 bg-white rounded-xl shadow-sm p-4 md:p-6">
-        <h2 class="text-lg font-semibold text-gray-900 mb-6">预览和下载</h2>
+      <div class="flex-1 tool-card">
+        <h2 class="tool-card-title mb-5">预览和下载</h2>
 
         <!-- 转换后图片预览 -->
         <div v-if="convertedFormats.length > 0" class="mb-6">
@@ -207,7 +208,7 @@
                 <button
                   @click="downloadImage(format)"
                   :disabled="formatLoading[format]"
-                  class="px-3 py-1 bg-blue-600 text-white text-xs rounded-md hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors font-medium"
+                  class="btn btn-sm btn-primary"
                 >
                   下载
                 </button>
@@ -450,25 +451,3 @@ watch(
   { deep: true },
 )
 </script>
-
-<style scoped>
-/* 自定义样式 */
-input[type='range']::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #3b82f6;
-  cursor: pointer;
-}
-
-input[type='range']::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #3b82f6;
-  cursor: pointer;
-  border: none;
-}
-</style>

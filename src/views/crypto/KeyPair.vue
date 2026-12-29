@@ -1,23 +1,35 @@
 <template>
-  <div class="bg-gray-50 rounded-xl border border-gray-200 p-6 flex flex-col h-full">
+  <div class="tool-page">
     <!-- Header -->
-    <div class="flex items-center justify-between mb-6 border-b border-gray-200 pb-4">
-      <h3 class="font-semibold text-gray-800">RSA 密钥生成 & 加解密工具</h3>
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+          <div>
+            <h1 class="tool-title">RSA 密钥生成 & 加解密工具</h1>
+            <p class="tool-description">生成 RSA 密钥对，支持公钥和私钥格式及加解密</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 左右布局 -->
     <div class="flex flex-col lg:flex-row gap-6 flex-1 overflow-hidden">
       <!-- 左列：生成参数 -->
-      <div class="w-full lg:w-1/3 bg-white border border-gray-200 rounded-lg p-5 shadow-sm">
+      <div class="w-full lg:w-1/3 tool-card">
         <h4 class="font-medium text-gray-800 mb-4">生成参数</h4>
         <div class="space-y-4">
           <!-- 算法 -->
           <div>
-            <label class="block text-sm text-gray-700 mb-2">算法</label>
-            <select
-              v-model="config.algorithm"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-indigo-500"
-            >
+            <label class="tool-label">算法</label>
+            <select v-model="config.algorithm" class="tool-input">
               <option v-for="option in ALGORITHM_OPTIONS" :key="option.value" :value="option.value">
                 {{ option.label }}
               </option>
@@ -29,11 +41,8 @@
 
           <!-- 密钥长度 -->
           <div v-if="config.algorithm === 'RSA'">
-            <label class="block text-sm text-gray-700 mb-2">密钥长度</label>
-            <select
-              v-model="config.keySize"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-indigo-500"
-            >
+            <label class="tool-label">密钥长度</label>
+            <select v-model="config.keySize" class="tool-input">
               <option v-for="option in KEY_SIZE_OPTIONS" :key="option.value" :value="option.value">
                 {{ option.label }}
               </option>
@@ -43,11 +52,8 @@
 
           <!-- 公钥指数 -->
           <div v-if="config.algorithm === 'RSA'">
-            <label class="block text-sm text-gray-700 mb-2">公钥指数 (e)</label>
-            <select
-              v-model="config.publicExponent"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-indigo-500"
-            >
+            <label class="tool-label">公钥指数 (e)</label>
+            <select v-model="config.publicExponent" class="tool-input">
               <option
                 v-for="option in PUBLIC_EXPONENT_OPTIONS"
                 :key="option.value"
@@ -61,11 +67,8 @@
 
           <!-- 格式 -->
           <div>
-            <label class="block text-sm text-gray-700 mb-2">格式</label>
-            <select
-              v-model="config.format"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-indigo-500"
-            >
+            <label class="tool-label">格式</label>
+            <select v-model="config.format" class="tool-input">
               <option v-for="option in FORMAT_OPTIONS" :key="option.value" :value="option.value">
                 {{ option.label }}
               </option>
@@ -78,13 +81,13 @@
 
           <!-- SSH 私钥加密 -->
           <div v-if="config.algorithm === 'RSA'">
-            <label class="block text-sm text-gray-700 mb-2">SSH 私钥加密</label>
+            <label class="tool-label">SSH 私钥加密</label>
             <div class="flex gap-2">
               <input
                 v-model="sshPassphrase"
                 type="password"
                 placeholder="输入密码（可选）"
-                class="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-indigo-500"
+                class="flex-1 tool-input"
               />
             </div>
             <p class="text-xs text-gray-500 mt-1">设置密码将生成加密的 SSH 格式私钥</p>
@@ -96,31 +99,24 @@
           <button
             @click="generateKeyPair"
             :disabled="loading"
-            class="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-md text-sm hover:bg-indigo-700 transition disabled:opacity-50"
+            class="flex-1 btn btn-primary flex-1"
           >
             {{ loading ? '生成中…' : '生成密钥对' }}
           </button>
-          <button
-            @click="clearAll"
-            class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md text-sm hover:bg-gray-300 transition"
-          >
-            清空
-          </button>
+          <button @click="clearAll" class="btn btn-secondary">清空</button>
         </div>
       </div>
 
       <!-- 右列：密钥对 -->
       <div class="w-full lg:w-2/3 flex flex-col gap-6">
         <!-- 私钥 -->
-        <div
-          class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm flex-1 overflow-hidden flex flex-col"
-        >
+        <div class="tool-card flex-1 overflow-hidden flex flex-col">
           <div class="flex items-center justify-between mb-3">
             <h4 class="font-medium text-gray-800">私钥</h4>
             <button
               @click="copyPrivateKey"
               :disabled="!privateKey"
-              class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-xs hover:bg-gray-200 transition disabled:opacity-50"
+              class="btn btn-sm btn-secondary"
             >
               复制
             </button>
@@ -128,35 +124,29 @@
           <textarea
             v-model="privateKey"
             readonly
-            class="w-full flex-1 border border-gray-300 rounded-md p-3 text-sm font-mono break-all resize-none"
+            class="tool-input flex-1 font-mono break-all resize-none"
             placeholder="私钥将显示在这里"
           ></textarea>
         </div>
 
         <!-- 公钥 -->
-        <div
-          class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm flex-1 overflow-hidden flex flex-col"
-        >
+        <div class="tool-card flex-1 overflow-hidden flex flex-col">
           <div class="flex items-center justify-between mb-3">
             <h4 class="font-medium text-gray-800">公钥</h4>
-            <button
-              @click="copyPublicKey"
-              :disabled="!publicKey"
-              class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-xs hover:bg-gray-200 transition disabled:opacity-50"
-            >
+            <button @click="copyPublicKey" :disabled="!publicKey" class="btn btn-sm btn-secondary">
               复制
             </button>
           </div>
           <textarea
             v-model="publicKey"
             readonly
-            class="w-full flex-1 border border-gray-300 rounded-md p-3 text-sm font-mono break-all resize-none"
+            class="tool-input flex-1 font-mono break-all resize-none"
             placeholder="公钥将显示在这里"
           ></textarea>
         </div>
 
         <!-- 加密解密 -->
-        <div class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm">
+        <div class="tool-card">
           <h4 class="font-medium text-gray-800 mb-4">加密/解密</h4>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- 加密 -->
@@ -166,15 +156,12 @@
                 <textarea
                   v-model="plainText"
                   placeholder="输入要加密的文本"
-                  class="w-full h-28 border border-gray-300 rounded-md p-2 text-sm focus:ring-2 focus:ring-blue-500"
+                  class="tool-input h-28"
                 ></textarea>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-xs text-gray-700 mb-1">加密方案</label>
-                    <select
-                      v-model="cryptoConfig.encryptionScheme"
-                      class="w-full px-2 py-1 border border-gray-300 rounded-md text-xs focus:ring-2 focus:ring-blue-500"
-                    >
+                    <label class="tool-label text-xs">加密方案</label>
+                    <select v-model="cryptoConfig.encryptionScheme" class="tool-input text-xs">
                       <option
                         v-for="option in ENCRYPTION_SCHEME_OPTIONS"
                         :key="option.value"
@@ -185,11 +172,8 @@
                     </select>
                   </div>
                   <div>
-                    <label class="block text-xs text-gray-700 mb-1">哈希算法</label>
-                    <select
-                      v-model="cryptoConfig.hashAlgorithm"
-                      class="w-full px-2 py-1 border border-gray-300 rounded-md text-xs focus:ring-2 focus:ring-blue-500"
-                    >
+                    <label class="tool-label text-xs">哈希算法</label>
+                    <select v-model="cryptoConfig.hashAlgorithm" class="tool-input text-xs">
                       <option
                         v-for="option in HASH_ALGORITHM_OPTIONS"
                         :key="option.value"
@@ -204,16 +188,11 @@
                   <button
                     @click="encrypt"
                     :disabled="!plainText || !publicKey"
-                    class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-md text-sm hover:bg-blue-700 transition disabled:opacity-50"
+                    class="flex-1 btn btn-primary flex-1"
                   >
                     加密
                   </button>
-                  <button
-                    @click="clearEncrypt"
-                    class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md text-sm hover:bg-gray-300 transition"
-                  >
-                    清空
-                  </button>
+                  <button @click="clearEncrypt" class="btn btn-secondary">清空</button>
                 </div>
               </div>
             </div>
@@ -225,22 +204,17 @@
                 <textarea
                   v-model="cipherText"
                   placeholder="输入要解密的文本"
-                  class="w-full h-28 border border-gray-300 rounded-md p-2 text-sm focus:ring-2 focus:ring-green-500"
+                  class="tool-input h-28"
                 ></textarea>
                 <div class="flex gap-3">
                   <button
                     @click="decrypt"
                     :disabled="!cipherText || !privateKey"
-                    class="flex-1 px-4 py-2 bg-green-600 text-white rounded-md text-sm hover:bg-green-700 transition disabled:opacity-50"
+                    class="flex-1 btn btn-success flex-1"
                   >
                     解密
                   </button>
-                  <button
-                    @click="clearDecrypt"
-                    class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md text-sm hover:bg-gray-300 transition"
-                  >
-                    清空
-                  </button>
+                  <button @click="clearDecrypt" class="btn btn-secondary">清空</button>
                 </div>
               </div>
             </div>
@@ -252,7 +226,7 @@
             <textarea
               v-model="decryptedText"
               readonly
-              class="w-full h-28 border border-gray-300 rounded-md p-2 text-sm focus:ring-2 focus:ring-green-500"
+              class="tool-input h-28"
               placeholder="解密后的内容"
             ></textarea>
           </div>
@@ -263,8 +237,8 @@
     <!-- 说明文档 -->
     <div class="mt-8 pt-6 border-t border-gray-200">
       <div class="flex flex-col mb-4 pb-2">
-        <h3 class="font-semibold text-gray-800">OpenSSL 密钥生成说明</h3>
-        <p class="text-sm text-gray-500 mt-1">使用 OpenSSL 命令行工具生成各种类型的加密密钥</p>
+        <h3 class="tool-title">OpenSSL 密钥生成说明</h3>
+        <p class="tool-description">使用 OpenSSL 命令行工具生成各种类型的加密密钥</p>
       </div>
 
       <div class="flex flex-col gap-4">

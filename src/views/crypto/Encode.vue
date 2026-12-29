@@ -1,51 +1,50 @@
 <template>
-  <div class="bg-white rounded-lg shadow-md p-6 h-full flex flex-col">
+  <div class="tool-page">
     <!-- 页面标题 -->
-    <div class="mb-6">
-      <h2 class="text-xl font-bold text-gray-800">加密解密工具</h2>
-      <p class="text-sm text-gray-500 mt-1">
-        支持 Base64、URL 编码解码及多种哈希算法，输入即见结果
-      </p>
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+          <div>
+            <h1 class="tool-title">加密解密工具</h1>
+            <p class="tool-description">支持 Base64、URL 编码解码及多种哈希算法，输入即见结果</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 输入区和输出区（左右布局） -->
-    <div class="flex flex-col md:flex-row gap-4 mb-6 flex-1 min-h-0">
+    <div class="tool-card flex flex-col md:flex-row gap-6 flex-1 min-h-0">
       <!-- 左侧：输入文本 -->
       <div class="flex-1 flex flex-col min-h-0">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="font-semibold text-gray-700 flex items-center gap-2">
+          <h3 class="tool-card-title flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-blue-500"></span>
             输入文本
           </h3>
           <div class="flex gap-2">
-            <button
-              @click="toggleCase"
-              :disabled="!inputText"
-              class="px-3 py-1.5 bg-amber-100 text-amber-700 rounded-md text-sm hover:bg-amber-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
+            <button @click="toggleCase" :disabled="!inputText" class="btn btn-sm btn-soft">
               大小写切换
             </button>
-            <button
-              @click="pasteInput"
-              class="px-3 py-1.5 bg-blue-600 text-white rounded-md text-sm hover:bg-blue-700 transition-colors"
-            >
-              粘贴
-            </button>
-            <button
-              @click="clearInput"
-              :disabled="!inputText"
-              class="px-3 py-1.5 bg-gray-200 text-gray-700 rounded-md text-sm hover:bg-gray-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
+            <button @click="pasteInput" class="btn btn-sm btn-primary">粘贴</button>
+            <button @click="clearInput" :disabled="!inputText" class="btn btn-sm btn-secondary">
               清空
             </button>
           </div>
         </div>
 
-        <div class="border border-gray-300 rounded-lg overflow-hidden flex-1 min-h-0 flex flex-col">
+        <div class="tool-panel flex-1 min-h-0 flex flex-col">
           <textarea
             v-model="inputText"
             placeholder="请输入要加密 / 解密的文本..."
-            class="w-full flex-1 min-h-[200px] p-4 font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-50"
+            class="tool-input flex-1 min-h-[200px] font-mono resize-none"
             spellcheck="false"
           ></textarea>
         </div>
@@ -54,7 +53,7 @@
       <!-- 右侧：转换结果 -->
       <div class="flex-1 flex flex-col min-h-0">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="font-semibold text-gray-700 flex items-center gap-2">
+          <h3 class="tool-card-title flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-green-500"></span>
             转换结果
           </h3>
@@ -62,28 +61,22 @@
             <button
               v-if="outputText"
               @click="useAsInput"
-              class="px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-md text-sm hover:bg-indigo-200 transition-colors"
+              class="btn btn-sm btn-soft"
               title="将结果作为输入，便于链式操作"
             >
               用作输入
             </button>
-            <button
-              @click="copyOutput"
-              :disabled="!outputText"
-              class="px-3 py-1.5 bg-blue-600 text-white rounded-md text-sm hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
+            <button @click="copyOutput" :disabled="!outputText" class="btn btn-sm btn-primary">
               复制
             </button>
           </div>
         </div>
 
-        <div
-          class="border border-gray-300 rounded-lg overflow-hidden flex-1 min-h-0 flex flex-col bg-white"
-        >
+        <div class="tool-panel flex-1 min-h-0 flex flex-col bg-white">
           <textarea
             v-model="outputText"
             placeholder="转换结果将显示在这里..."
-            class="w-full flex-1 min-h-[200px] p-4 font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50"
+            class="tool-input flex-1 min-h-[200px] font-mono resize-none"
             spellcheck="false"
             readonly
           ></textarea>
@@ -93,7 +86,7 @@
     </div>
 
     <!-- 操作按钮区 -->
-    <div class="space-y-4">
+    <div class="tool-card space-y-5">
       <!-- 编码/解码 -->
       <div>
         <h4 class="text-sm font-medium text-gray-600 mb-2">编码 / 解码</h4>
@@ -126,7 +119,7 @@
             :key="btn.text"
             @click="applyAction(btn.fn, btn.text)"
             :disabled="!inputText"
-            class="px-3 py-2 bg-indigo-50 text-indigo-700 rounded-md text-sm hover:bg-indigo-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed border border-indigo-100"
+            class="btn btn-sm btn-soft"
           >
             {{ btn.text }}
           </button>
@@ -144,7 +137,7 @@
             :key="btn.text"
             @click="applyAction(btn.fn, btn.text)"
             :disabled="!inputText"
-            class="px-3 py-2 bg-orange-50 text-orange-700 rounded-md text-sm hover:bg-orange-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed border border-orange-100"
+            class="btn btn-sm bg-orange-50 text-orange-700 border border-orange-100 hover:bg-orange-100"
           >
             {{ btn.text }}
           </button>

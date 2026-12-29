@@ -1,63 +1,86 @@
 <template>
-  <div class="bg-white rounded-lg shadow-md p-6 h-full">
+  <div class="tool-page">
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+          <div>
+            <h1 class="tool-title">文本转换</h1>
+            <p class="tool-description">文本转换工具，支持多种转换方式</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- 加载状态 -->
     <LoadingSpinner v-if="loading" :loading="loading" :message="loadingMessage" :overlay="true" />
 
-    <!-- 输入区和统计区（左右布局） -->
-    <div class="flex flex-col md:flex-row gap-4 mb-6">
-      <!-- 左侧：文本内容 -->
-      <div class="flex-1">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-semibold text-gray-700">文本内容</h3>
-          <div class="flex flex-wrap gap-2">
-            <button
-              v-for="btn in clipboardButtons"
-              :key="btn.text"
-              @click="btn.method"
-              :class="btn.class"
+    <div class="tool-card">
+      <!-- 输入区和统计区（左右布局） -->
+      <div class="flex flex-col md:flex-row gap-4">
+        <!-- 左侧：文本内容 -->
+        <div class="flex-1">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="tool-card-title">文本内容</h3>
+            <div class="flex flex-wrap gap-2">
+              <button
+                v-for="btn in clipboardButtons"
+                :key="btn.text"
+                @click="btn.method"
+                :class="btn.class"
+                :disabled="loading"
+              >
+                {{ btn.text }}
+              </button>
+            </div>
+          </div>
+
+          <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <textarea
+              v-model="inputText"
+              placeholder="请输入文本，然后选择转换方式..."
+              class="tool-input min-h-[400px] font-mono resize-none"
+              spellcheck="false"
               :disabled="loading"
-            >
-              {{ btn.text }}
-            </button>
+            ></textarea>
           </div>
         </div>
 
-        <div class="border border-gray-300 rounded-lg overflow-hidden">
-          <textarea
-            v-model="inputText"
-            placeholder="请输入文本，然后选择转换方式..."
-            class="w-full min-h-[400px] p-4 font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
-            spellcheck="false"
-            :disabled="loading"
-          ></textarea>
-        </div>
-      </div>
-
-      <!-- 右侧：文本统计 -->
-      <div class="w-full md:w-72">
-        <h3 class="font-semibold text-gray-700 mb-3">文本统计</h3>
-        <div class="grid grid-cols-2 gap-1" style="height: 400px">
-          <div
-            v-for="(value, key) in textStats"
-            :key="key"
-            :class="
-              statConfig[key]?.color ||
-              'bg-gradient-to-br from-gray-50 to-gray-100 border-gray-200 text-gray-700'
-            "
-            class="rounded-lg p-2 border shadow-sm flex items-center justify-between"
-            style="height: 50px"
-          >
-            <div class="text-xs font-medium text-gray-600">{{ statConfig[key]?.label || key }}</div>
-            <div class="text-sm font-bold font-mono">{{ value }}</div>
+        <!-- 右侧：文本统计 -->
+        <div class="w-full md:w-72">
+          <h3 class="tool-card-title mb-3">文本统计</h3>
+          <div class="grid grid-cols-2 gap-1" style="height: 400px">
+            <div
+              v-for="(value, key) in textStats"
+              :key="key"
+              :class="
+                statConfig[key]?.color ||
+                'bg-gradient-to-br from-gray-50 to-gray-100 border-gray-200 text-gray-700'
+              "
+              class="rounded-lg p-2 border shadow-sm flex items-center justify-between"
+              style="height: 50px"
+            >
+              <div class="text-xs font-medium text-gray-600">
+                {{ statConfig[key]?.label || key }}
+              </div>
+              <div class="text-sm font-bold font-mono">{{ value }}</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
     <!-- 转换区 -->
-    <div class="mt-6">
-      <h3 class="font-semibold text-gray-700 mb-3">转换方式</h3>
-      <div class="border border-gray-300 rounded-lg p-4">
+    <div class="tool-card">
+      <h3 class="tool-card-title mb-3">转换方式</h3>
+      <div class="tool-panel">
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2">
           <button
             v-for="btn in transformButtons"
@@ -72,9 +95,9 @@
     </div>
 
     <!-- 拼音转换区 -->
-    <div class="mt-6">
-      <h3 class="font-semibold text-gray-700 mb-3">拼音转换</h3>
-      <div class="border border-gray-300 rounded-lg p-4">
+    <div class="tool-card">
+      <h3 class="tool-card-title mb-3">拼音转换</h3>
+      <div class="tool-panel">
         <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
           <button
             v-for="btn in pinyinButtons"
@@ -263,71 +286,71 @@ const convertPinyin = (style: number, msg: string) => {
 
 /* ---------- 按钮配置 ---------- */
 const clipboardButtons = [
-  { text: '粘贴', method: pasteText, class: 'px-3 py-2 bg-blue-500 text-white rounded text-sm' },
-  { text: '复制', method: copyText, class: 'px-3 py-2 bg-green-500 text-white rounded text-sm' },
+  { text: '粘贴', method: pasteText, class: 'btn btn-sm btn-secondary' },
+  { text: '复制', method: copyText, class: 'btn btn-sm btn-secondary' },
   {
     text: '清除空格',
     method: handleRemoveSpaces,
-    class: 'px-3 py-2 bg-amber-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: '压缩',
     method: handleCompressText,
-    class: 'px-3 py-2 bg-orange-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: '去除重复行',
     method: handleRemoveDuplicateLines,
-    class: 'px-3 py-2 bg-indigo-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
-  { text: '清空', method: clearInput, class: 'px-3 py-2 bg-gray-600 text-white rounded text-sm' },
+  { text: '清空', method: clearInput, class: 'btn btn-sm btn-secondary' },
 ]
 
 const transformButtons = [
   {
     text: '全部大写',
     method: () => handleConvertCase('upper'),
-    class: 'px-3 py-2 bg-red-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: '全部小写',
     method: () => handleConvertCase('lower'),
-    class: 'px-3 py-2 bg-green-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: '首字母大写',
     method: () => handleConvertCase('firstUpper'),
-    class: 'px-3 py-2 bg-blue-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: '首字母小写',
     method: () => handleConvertCase('firstLower'),
-    class: 'px-3 py-2 bg-purple-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: '句子首字母',
     method: () => handleConvertCase('sentence'),
-    class: 'px-3 py-2 bg-yellow-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: '标题大小写',
     method: () => handleConvertCase('title'),
-    class: 'px-3 py-2 bg-indigo-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: 'camelCase',
     method: () => handleConvertNaming('camel'),
-    class: 'px-3 py-2 bg-pink-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: 'snake_case',
     method: () => handleConvertNaming('snake'),
-    class: 'px-3 py-2 bg-teal-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: 'kebab-case',
     method: () => handleConvertNaming('kebab'),
-    class: 'px-3 py-2 bg-orange-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
 ]
 
@@ -335,17 +358,17 @@ const pinyinButtons = [
   {
     text: '拼音',
     method: () => convertPinyin(pinyin.STYLE_NORMAL, '已转换为拼音'),
-    class: 'px-3 py-2 bg-cyan-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: '带声调拼音',
     method: () => convertPinyin(pinyin.STYLE_TONE, '已转换为带声调拼音'),
-    class: 'px-3 py-2 bg-emerald-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
   {
     text: '拼音首字母',
     method: () => convertPinyin(pinyin.STYLE_FIRST_LETTER, '已转换为拼音首字母'),
-    class: 'px-3 py-2 bg-lime-500 text-white rounded text-sm',
+    class: 'btn btn-sm btn-secondary',
   },
 ]
 </script>
