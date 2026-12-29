@@ -1,9 +1,15 @@
 <template>
   <div class="tool-page">
-    <div class="tool-card">
-      <div class="tool-header">
-        <div class="flex items-center gap-3">
-          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="tool-workspace flex-1">
+      <!-- 顶栏：标题 + 全部操作 -->
+      <div class="workbench-bar">
+        <div class="workbench-brand">
+          <svg
+            class="w-5 h-5 text-blue-600 flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -11,33 +17,24 @@
               d="M4 6h16M4 12h16M4 18h16"
             />
           </svg>
-          <div>
-            <h1 class="tool-title">JSON 对比</h1>
-            <p class="tool-description">比较两个 JSON 的差异，高亮显示不同的部分</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="tool-workspace flex-1">
-      <!-- Toolbar -->
-      <div class="toolbar">
-        <div class="flex items-center gap-3">
-          <button
-            @click="formatBoth"
-            title="格式化 JSON"
-            class="px-3 py-1 text-xs text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+          <h1 class="workbench-title">JSON 对比</h1>
+          <span class="workbench-subtitle hidden sm:inline"
+            >比较两个 JSON 的差异，高亮显示不同的部分</span
           >
-            格式化
-          </button>
-          <label class="flex items-center gap-1 text-xs text-gray-500 cursor-pointer select-none">
-            <input type="checkbox" v-model="ignoreWhitespace" class="rounded border-gray-300" />
+        </div>
+        <div class="workbench-actions">
+          <label class="flex items-center gap-1.5 text-xs text-gray-600 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              v-model="ignoreWhitespace"
+              class="rounded border-gray-300 text-blue-600 focus:ring-blue-500/30"
+            />
             忽略空行
           </label>
-          <button
-            @click="swapInputs"
-            title="交换左右"
-            class="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
-          >
+          <button @click="formatBoth" title="格式化 JSON" class="btn btn-sm btn-ghost">
+            格式化
+          </button>
+          <button @click="swapInputs" title="交换左右" class="btn btn-sm btn-ghost p-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
@@ -47,43 +44,33 @@
               />
             </svg>
           </button>
-        </div>
-
-        <div class="flex items-center gap-2">
+          <span class="workbench-divider"></span>
           <button
             v-if="diffRows.length"
             @click="toastCopy(formattedText1, 'JSON 1')"
-            class="text-xs text-gray-500 hover:text-blue-600 transition-colors"
+            class="btn btn-sm btn-ghost"
           >
             复制左
           </button>
           <button
             v-if="diffRows.length"
             @click="toastCopy(formattedText2, 'JSON 2')"
-            class="text-xs text-gray-500 hover:text-blue-600 transition-colors"
+            class="btn btn-sm btn-ghost"
           >
             复制右
           </button>
-          <button
-            @click="clearAll"
-            class="px-2.5 py-1 text-xs text-gray-500 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
-          >
-            清空
-          </button>
+          <button @click="clearAll" class="btn btn-sm btn-ghost hover:text-red-600">清空</button>
         </div>
       </div>
 
-      <!-- ============ 输入区（上方，与结果区等高） ============ -->
-      <div
-        class="flex-1 min-h-0 grid grid-cols-2 border-b border-gray-200"
-        style="gap: 1px; background: #e5e7eb"
-      >
+      <!-- 输入区（上方，与结果区等高） -->
+      <div class="workbench-split border-b border-gray-200">
         <!-- JSON 1 -->
-        <div class="flex flex-col bg-white min-h-0">
-          <div class="pane-header">
-            <div class="flex items-center gap-2">
+        <div class="workbench-pane">
+          <div class="workbench-pane-bar">
+            <span class="workbench-pane-label">
               <span class="pane-dot bg-blue-500"></span>
-              <span class="text-sm tool-card-title">JSON 1</span>
+              JSON 1
               <span
                 v-if="text1.trim()"
                 :class="[
@@ -93,29 +80,29 @@
               >
                 {{ jsonError1 ? '格式错误' : '有效' }}
               </span>
-            </div>
-            <span class="text-xs text-gray-400">{{ lineCount(text1) }} 行</span>
+            </span>
+            <span>{{ lineCount(text1) }} 行</span>
           </div>
           <textarea
             v-model="text1"
             placeholder="粘贴第一个 JSON..."
-            class="flex-1 w-full p-3 font-mono text-sm resize-none focus:outline-none bg-blue-50/30"
+            class="workbench-editor"
             spellcheck="false"
           />
           <div
             v-if="jsonError1"
-            class="px-4 py-1 text-xs text-red-500 bg-red-50 border-t border-red-100 flex-shrink-0"
+            class="flex-shrink-0 px-3 py-1 text-xs text-red-600 bg-red-50 border-t border-red-100"
           >
             ⚠ {{ jsonError1 }}
           </div>
         </div>
 
         <!-- JSON 2 -->
-        <div class="flex flex-col bg-white min-h-0">
-          <div class="pane-header">
-            <div class="flex items-center gap-2">
+        <div class="workbench-pane">
+          <div class="workbench-pane-bar">
+            <span class="workbench-pane-label">
               <span class="pane-dot bg-green-500"></span>
-              <span class="text-sm tool-card-title">JSON 2</span>
+              JSON 2
               <span
                 v-if="text2.trim()"
                 :class="[
@@ -125,40 +112,42 @@
               >
                 {{ jsonError2 ? '格式错误' : '有效' }}
               </span>
-            </div>
-            <span class="text-xs text-gray-400">{{ lineCount(text2) }} 行</span>
+            </span>
+            <span>{{ lineCount(text2) }} 行</span>
           </div>
           <textarea
             v-model="text2"
             placeholder="粘贴第二个 JSON..."
-            class="flex-1 w-full p-3 font-mono text-sm resize-none focus:outline-none bg-green-50/30"
+            class="workbench-editor"
             spellcheck="false"
           />
           <div
             v-if="jsonError2"
-            class="px-4 py-1 text-xs text-red-500 bg-red-50 border-t border-red-100 flex-shrink-0"
+            class="flex-shrink-0 px-3 py-1 text-xs text-red-600 bg-red-50 border-t border-red-100"
           >
             ⚠ {{ jsonError2 }}
           </div>
         </div>
       </div>
 
-      <!-- ============ 结果区（下方，与输入区等高） ============ -->
-      <div class="flex-1 min-h-0 flex flex-col">
-        <!-- Stats bar -->
-        <div
-          class="flex-shrink-0 flex items-center gap-4 px-4 py-1.5 bg-white border-b border-gray-200 text-xs"
-        >
-          <template v-if="diffRows.length">
-            <span class="text-red-600 font-medium">● 删除 {{ stats.removed }}</span>
-            <span class="text-green-600 font-medium">● 新增 {{ stats.added }}</span>
-            <span class="text-amber-600 font-medium">● 修改 {{ stats.modified }}</span>
+      <!-- 结果区（下方，与输入区等高） -->
+      <div class="workbench-result">
+        <div class="workbench-result-bar">
+          <div v-if="diffRows.length" class="flex flex-wrap items-center gap-4">
+            <span class="flex items-center gap-1.5 text-red-600 font-medium">
+              <span class="pane-dot bg-red-500"></span>删除 {{ stats.removed }}
+            </span>
+            <span class="flex items-center gap-1.5 text-green-600 font-medium">
+              <span class="pane-dot bg-green-500"></span>新增 {{ stats.added }}
+            </span>
+            <span class="flex items-center gap-1.5 text-amber-600 font-medium">
+              <span class="pane-dot bg-amber-500"></span>修改 {{ stats.modified }}
+            </span>
             <span class="text-gray-400">{{ stats.unchanged }} 行相同</span>
-          </template>
+          </div>
           <span v-else class="text-gray-400">输入两个 JSON 后自动对比差异</span>
         </div>
 
-        <!-- Diff table -->
         <div ref="diffScrollRef" class="flex-1 min-h-0 overflow-auto">
           <table
             v-if="diffRows.length"
@@ -212,7 +201,6 @@
             </tbody>
           </table>
 
-          <!-- Empty state -->
           <div v-else class="flex items-center justify-center h-full text-gray-400 text-sm">
             <div class="text-center">
               <svg

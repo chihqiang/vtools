@@ -1,9 +1,15 @@
 <template>
   <div class="tool-page">
-    <div class="tool-card">
-      <div class="tool-header">
-        <div class="flex items-center gap-3">
-          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="tool-workspace flex-1">
+      <!-- 顶栏：标题 + 全部操作 -->
+      <div class="workbench-bar">
+        <div class="workbench-brand">
+          <svg
+            class="w-5 h-5 text-blue-600 flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -11,26 +17,37 @@
               d="M4 6h16M4 12h16M4 18h16"
             />
           </svg>
-          <div>
-            <h1 class="tool-title">JSON 格式化</h1>
-            <p class="tool-description">JSON 格式化、压缩、转义与高亮预览</p>
-          </div>
+          <h1 class="workbench-title">JSON 格式化</h1>
+          <span class="workbench-subtitle hidden sm:inline">格式化、压缩、转义与高亮预览</span>
+        </div>
+        <div class="workbench-actions">
+          <button @click="formatJson" class="btn btn-sm btn-primary">格式化</button>
+          <button @click="minifyJson" class="btn btn-sm btn-ghost">压缩</button>
+          <button @click="escapeJson" class="btn btn-sm btn-ghost" title="将 JSON 转义为字符串">
+            转义
+          </button>
+          <button
+            @click="unescapeJson"
+            class="btn btn-sm btn-ghost"
+            title="将转义字符串还原为 JSON"
+          >
+            反转义
+          </button>
+          <span class="workbench-divider"></span>
+          <button @click="copyOutput" class="btn btn-sm btn-secondary">复制</button>
+          <button @click="downloadJson" class="btn btn-sm btn-ghost">下载</button>
+          <button @click="clearInput" class="btn btn-sm btn-ghost hover:text-red-600">清空</button>
         </div>
       </div>
-    </div>
-    <div class="tool-workspace flex-1">
-      <!-- 输入区与输出区并排 -->
-      <div class="flex-1 min-h-0 split-panes">
-        <!-- 左侧输入区 -->
-        <div class="flex flex-col bg-white min-h-0">
-          <!-- 输入区标题与操作 -->
-          <div class="pane-header">
-            <div class="flex items-center gap-2">
-              <span class="flex items-center gap-2 text-sm tool-card-title">
-                <span class="pane-dot bg-blue-500"></span>
-                输入 JSON
-              </span>
-              <!-- 校验状态 -->
+
+      <!-- 输入区与预览区并排 -->
+      <div class="workbench-split">
+        <!-- 输入 -->
+        <div class="workbench-pane">
+          <div class="workbench-pane-bar">
+            <span class="workbench-pane-label">
+              <span class="pane-dot bg-blue-500"></span>
+              输入 JSON
               <span
                 v-if="inputJson.trim()"
                 :class="[
@@ -40,107 +57,40 @@
               >
                 {{ errorMessage ? '格式错误' : '格式正确' }}
               </span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button
-                @click="formatJson"
-                class="px-2 py-1 text-xs text-blue-600 hover:bg-blue-50 rounded transition-colors"
-              >
-                格式化
-              </button>
-              <button
-                @click="minifyJson"
-                class="px-2 py-1 text-xs text-gray-600 hover:bg-gray-100 rounded transition-colors"
-              >
-                压缩
-              </button>
-              <button
-                @click="escapeJson"
-                class="px-2 py-1 text-xs text-gray-600 hover:bg-gray-100 rounded transition-colors"
-                title="将 JSON 转义为字符串"
-              >
-                转义
-              </button>
-              <button
-                @click="unescapeJson"
-                class="px-2 py-1 text-xs text-gray-600 hover:bg-gray-100 rounded transition-colors"
-                title="将转义字符串还原为 JSON"
-              >
-                反转义
-              </button>
-              <button
-                @click="clearInput"
-                class="px-2 py-1 text-xs text-gray-500 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
-              >
-                清空
-              </button>
-            </div>
+            </span>
+            <span>{{ lineCount }} 行</span>
           </div>
-
-          <!-- 输入框 -->
           <textarea
             v-model="inputJson"
             placeholder="请输入或粘贴 JSON 字符串..."
-            class="flex-1 w-full p-3 font-mono text-sm resize-none focus:outline-none bg-blue-50/30"
+            class="workbench-editor"
             spellcheck="false"
           />
-
-          <!-- 底部状态栏 -->
-          <div
-            class="flex-shrink-0 flex items-center justify-between px-3 py-1 border-t border-gray-100 text-xs text-gray-400"
-          >
-            <span>{{ charCount }} 字符 · {{ lineCount }} 行</span>
-            <span v-if="inputSizeWarning" class="text-amber-500">{{ inputSizeWarning }}</span>
-          </div>
-          <div
-            v-if="errorMessage"
-            class="flex-shrink-0 px-3 py-1 text-xs text-red-500 bg-red-50 border-t border-red-100"
-          >
-            {{ errorMessage }}
-          </div>
         </div>
 
-        <!-- 右侧输出区 -->
-        <div class="flex flex-col bg-white min-h-0">
-          <!-- 输出区操作栏 -->
-          <div class="pane-header">
-            <span class="flex items-center gap-2 text-sm tool-card-title">
+        <!-- 预览 -->
+        <div class="workbench-pane">
+          <div class="workbench-pane-bar">
+            <span class="workbench-pane-label">
               <span class="pane-dot bg-green-500"></span>
               预览结果
             </span>
-            <div class="flex items-center gap-2">
-              <!-- 展开深度：简洁下拉 -->
-              <div class="flex items-center gap-1 text-xs text-gray-500">
-                <span>展开</span>
-                <select
-                  v-model.number="currentExpandDepth"
-                  class="text-xs border border-gray-200 rounded px-1 py-0.5 focus:outline-none focus:ring-1 focus:ring-blue-400"
-                >
-                  <option :value="0">折叠</option>
-                  <option :value="1">1 层</option>
-                  <option :value="2">2 层</option>
-                  <option :value="3">3 层</option>
-                  <option :value="5">5 层</option>
-                  <option :value="10">全部</option>
-                </select>
-              </div>
-              <button
-                @click="copyOutput"
-                class="px-2 py-0.5 text-xs text-blue-600 hover:bg-blue-50 rounded transition-colors"
+            <div class="flex items-center gap-1.5">
+              <span>展开</span>
+              <select
+                v-model.number="currentExpandDepth"
+                class="text-xs border border-gray-300 rounded-md px-2 py-0.5 bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
               >
-                复制
-              </button>
-              <button
-                @click="downloadJson"
-                class="px-2 py-0.5 text-xs text-gray-600 hover:bg-gray-100 rounded transition-colors"
-              >
-                下载
-              </button>
+                <option :value="0">折叠</option>
+                <option :value="1">1 层</option>
+                <option :value="2">2 层</option>
+                <option :value="3">3 层</option>
+                <option :value="5">5 层</option>
+                <option :value="10">全部</option>
+              </select>
             </div>
           </div>
-
-          <!-- 输出结果 -->
-          <div class="flex-1 min-h-0 overflow-auto bg-white">
+          <div class="flex-1 min-h-0 overflow-auto">
             <div v-if="parsedJson !== null" class="p-3">
               <json-viewer
                 :key="currentExpandDepth"
@@ -167,6 +117,14 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- 底部状态栏 -->
+      <div class="workbench-status">
+        <span v-if="errorMessage" class="text-red-600 truncate">⚠ {{ errorMessage }}</span>
+        <span v-else-if="inputSizeWarning" class="text-amber-600">{{ inputSizeWarning }}</span>
+        <span v-else>所有处理均在本地浏览器完成</span>
+        <span class="whitespace-nowrap">{{ charCount }} 字符 · {{ lineCount }} 行</span>
       </div>
     </div>
   </div>
